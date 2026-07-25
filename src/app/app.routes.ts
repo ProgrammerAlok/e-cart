@@ -1,3 +1,46 @@
 import { Routes } from '@angular/router';
+import { authGuard } from './guards/auth.guard';
+import { adminGuard } from './guards/admin.guard';
 
-export const routes: Routes = [];
+export const routes: Routes = [
+  { path: '', redirectTo: '/products', pathMatch: 'full' },
+  {
+    path: 'login',
+    loadComponent: () =>
+      import('./components/login/login').then((m) => m.Login),
+  },
+  {
+    path: 'register',
+    loadComponent: () =>
+      import('./components/register/register').then((m) => m.Register),
+  },
+  {
+    path: 'products',
+    loadComponent: () =>
+      import('./components/product-list/product-list').then((m) => m.ProductList),
+  },
+  {
+    path: 'cart',
+    loadComponent: () =>
+      import('./components/cart/cart').then((m) => m.Cart),
+  },
+  {
+    path: 'checkout',
+    loadComponent: () =>
+      import('./components/checkout/checkout').then((m) => m.Checkout),
+    canActivate: [authGuard],
+  },
+  {
+    path: 'orders',
+    loadComponent: () =>
+      import('./components/orders/orders').then((m) => m.Orders),
+    canActivate: [authGuard],
+  },
+  {
+    path: 'admin',
+    loadComponent: () =>
+      import('./components/admin/dashboard/dashboard').then((m) => m.AdminDashboard),
+    canActivate: [authGuard, adminGuard],
+  },
+  { path: '**', redirectTo: '/products' },
+];
