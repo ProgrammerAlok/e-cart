@@ -26,28 +26,35 @@
 
       @if (isAdmin()) {
         <div class="flex gap-2">
-          <button (click)="edit.emit(product())" class="text-sm bg-yellow-100 text-yellow-800 hover:bg-yellow-200 px-3 py-1 rounded transition-colors cursor-pointer">Edit</button>
-          <button (click)="toggleActive.emit(product().id)" class="text-sm px-3 py-1 rounded transition-colors cursor-pointer"
-            [class]="product().active ? 'bg-gray-100 text-gray-700 hover:bg-gray-200' : 'bg-green-100 text-green-800 hover:bg-green-200'">
-            {{ product().active ? 'Deactivate' : 'Activate' }}
+          <button (click)="edit.emit(product())" title="Edit" class="text-sm text-yellow-600 hover:text-yellow-700 hover:bg-yellow-50 p-2 rounded-md transition-colors cursor-pointer">
+            <svg lucideEdit3 [size]="16" />
           </button>
-          <button (click)="delete.emit(product().id)" class="text-sm bg-red-100 text-red-800 hover:bg-red-200 px-3 py-1 rounded transition-colors cursor-pointer">Delete</button>
+          <button (click)="toggleActive.emit(product().id)" [title]="product().active ? 'Deactivate' : 'Activate'" class="text-sm p-2 rounded-md transition-colors cursor-pointer"
+            [class]="product().active ? 'text-gray-500 hover:text-gray-700 hover:bg-gray-100' : 'text-green-600 hover:text-green-700 hover:bg-green-50'">
+            @if (product().active) {
+              <svg lucideEyeOff [size]="16" />
+            } @else {
+              <svg lucideEye [size]="16" />
+            }
+          </button>
+          <button (click)="delete.emit(product().id)" title="Delete" class="text-sm text-red-500 hover:text-red-700 hover:bg-red-50 p-2 rounded-md transition-colors cursor-pointer">
+            <svg lucideTrash2 [size]="16" />
+          </button>
         </div>
       } @else {
         <div class="flex items-center gap-2">
           @if (addedToCart()) {
             <a routerLink="/cart" class="bg-green-600 hover:bg-green-700 text-white text-sm font-medium px-4 py-2 rounded-md transition-colors flex items-center gap-1">
-              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-              </svg>
+              <svg lucideCheck [size]="16" />
               View Cart
             </a>
           } @else {
             <button
               (click)="addToCart()"
               [disabled]="!product().active"
-              class="bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium px-4 py-2 rounded-md transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+              class="bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium px-4 py-2 rounded-md transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer flex items-center gap-1"
             >
+              <svg lucideShoppingCart [size]="16" />
               Add to Cart
             </button>
           }

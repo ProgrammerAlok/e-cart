@@ -1,72 +1,254 @@
-<div class="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
-  <div class="max-w-md w-full space-y-8">
+<div class="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-2xl mx-auto">
     <div>
       <h2 class="mt-6 text-center text-3xl font-extrabold text-gray-900">Create your account</h2>
       <p class="mt-2 text-center text-sm text-gray-600">
-        Or
-        <a routerLink="/login" class="font-medium text-indigo-600 hover:text-indigo-500">sign in to existing account</a>
+        Already have an account?
+        <a routerLink="/login" class="font-medium text-indigo-600 hover:text-indigo-500">Sign in</a>
       </p>
     </div>
 
-    <form class="mt-8 space-y-6" (ngSubmit)="onSubmit()">
+    <form [formGroup]="form" class="mt-8 bg-white shadow-sm rounded-lg p-6 space-y-5" (ngSubmit)="onSubmit()">
       @if (error()) {
         <div class="bg-red-50 border border-red-300 text-red-700 px-4 py-3 rounded-md text-sm">
           {{ error() }}
         </div>
       }
 
-      <div class="rounded-md shadow-sm space-y-4">
-        <div>
-          <label for="name" class="block text-sm font-medium text-gray-700">Full Name</label>
-          <input
-            id="name"
-            type="text"
-            [ngModel]="name()"
-            (ngModelChange)="name.set($event)"
-            name="name"
-            required
-            class="mt-1 appearance-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-400 text-gray-900 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-            placeholder="Enter your full name"
-          />
+      <!-- Personal Info -->
+      <div>
+        <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-3">Personal Information</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="sm:col-span-2">
+            <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Full Name *</label>
+            <input
+              id="name"
+              type="text"
+              formControlName="name"
+              class="w-full px-3 py-2 border rounded-md text-gray-900 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+              [class.border-red-500]="isFieldInvalid('name')"
+              [class.border-gray-300]="!isFieldInvalid('name')"
+              placeholder="John Doe"
+            />
+            @if (isFieldInvalid('name')) {
+              <p class="mt-1 text-xs text-red-600">{{ getFieldError('name') }}</p>
+            }
+          </div>
+
+          <div>
+            <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email *</label>
+            <input
+              id="email"
+              type="email"
+              formControlName="email"
+              class="w-full px-3 py-2 border rounded-md text-gray-900 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+              [class.border-red-500]="isFieldInvalid('email')"
+              [class.border-gray-300]="!isFieldInvalid('email')"
+              placeholder="you@example.com"
+            />
+            @if (isFieldInvalid('email')) {
+              <p class="mt-1 text-xs text-red-600">{{ getFieldError('email') }}</p>
+            }
+          </div>
+
+          <div>
+            <label for="phoneNumber" class="block text-sm font-medium text-gray-700 mb-1">Phone Number *</label>
+            <input
+              id="phoneNumber"
+              type="tel"
+              formControlName="phoneNumber"
+              class="w-full px-3 py-2 border rounded-md text-gray-900 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+              [class.border-red-500]="isFieldInvalid('phoneNumber')"
+              [class.border-gray-300]="!isFieldInvalid('phoneNumber')"
+              placeholder="8436869329"
+            />
+            @if (isFieldInvalid('phoneNumber')) {
+              <p class="mt-1 text-xs text-red-600">{{ getFieldError('phoneNumber') }}</p>
+            }
+          </div>
         </div>
-        <div>
-          <label for="email" class="block text-sm font-medium text-gray-700">Email address</label>
-          <input
-            id="email"
-            type="email"
-            [ngModel]="email()"
-            (ngModelChange)="email.set($event)"
-            name="email"
-            required
-            class="mt-1 appearance-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-400 text-gray-900 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-            placeholder="Enter your email"
-          />
+      </div>
+
+      <!-- Address -->
+      <div>
+        <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-3">Address</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="country" class="block text-sm font-medium text-gray-700 mb-1">Country *</label>
+            <input
+              id="country"
+              type="text"
+              formControlName="country"
+              class="w-full px-3 py-2 border rounded-md text-gray-900 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+              [class.border-red-500]="isFieldInvalid('country')"
+              [class.border-gray-300]="!isFieldInvalid('country')"
+              placeholder="India"
+            />
+            @if (isFieldInvalid('country')) {
+              <p class="mt-1 text-xs text-red-600">{{ getFieldError('country') }}</p>
+            }
+          </div>
+
+          <div>
+            <label for="state" class="block text-sm font-medium text-gray-700 mb-1">State *</label>
+            <input
+              id="state"
+              type="text"
+              formControlName="state"
+              class="w-full px-3 py-2 border rounded-md text-gray-900 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+              [class.border-red-500]="isFieldInvalid('state')"
+              [class.border-gray-300]="!isFieldInvalid('state')"
+              placeholder="Maharashtra"
+            />
+            @if (isFieldInvalid('state')) {
+              <p class="mt-1 text-xs text-red-600">{{ getFieldError('state') }}</p>
+            }
+          </div>
+
+          <div>
+            <label for="city" class="block text-sm font-medium text-gray-700 mb-1">City *</label>
+            <input
+              id="city"
+              type="text"
+              formControlName="city"
+              class="w-full px-3 py-2 border rounded-md text-gray-900 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+              [class.border-red-500]="isFieldInvalid('city')"
+              [class.border-gray-300]="!isFieldInvalid('city')"
+              placeholder="Mumbai"
+            />
+            @if (isFieldInvalid('city')) {
+              <p class="mt-1 text-xs text-red-600">{{ getFieldError('city') }}</p>
+            }
+          </div>
+
+          <div>
+            <label for="zipCode" class="block text-sm font-medium text-gray-700 mb-1">ZIP Code *</label>
+            <input
+              id="zipCode"
+              type="text"
+              formControlName="zipCode"
+              class="w-full px-3 py-2 border rounded-md text-gray-900 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+              [class.border-red-500]="isFieldInvalid('zipCode')"
+              [class.border-gray-300]="!isFieldInvalid('zipCode')"
+              placeholder="400001"
+            />
+            @if (isFieldInvalid('zipCode')) {
+              <p class="mt-1 text-xs text-red-600">{{ getFieldError('zipCode') }}</p>
+            }
+          </div>
+
+          <div class="sm:col-span-2">
+            <label for="address1" class="block text-sm font-medium text-gray-700 mb-1">Address Line 1 *</label>
+            <input
+              id="address1"
+              type="text"
+              formControlName="address1"
+              class="w-full px-3 py-2 border rounded-md text-gray-900 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+              [class.border-red-500]="isFieldInvalid('address1')"
+              [class.border-gray-300]="!isFieldInvalid('address1')"
+              placeholder="123 Main Street"
+            />
+            @if (isFieldInvalid('address1')) {
+              <p class="mt-1 text-xs text-red-600">{{ getFieldError('address1') }}</p>
+            }
+          </div>
+
+          <div class="sm:col-span-2">
+            <label for="address2" class="block text-sm font-medium text-gray-700 mb-1">Address Line 2</label>
+            <input
+              id="address2"
+              type="text"
+              formControlName="address2"
+              class="w-full px-3 py-2 border border-gray-300 rounded-md text-gray-900 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+              placeholder="Apartment, suite, etc. (optional)"
+            />
+          </div>
         </div>
-        <div>
-          <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
-          <input
-            id="password"
-            type="password"
-            [ngModel]="password()"
-            (ngModelChange)="password.set($event)"
-            name="password"
-            required
-            class="mt-1 appearance-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-400 text-gray-900 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-            placeholder="Enter your password"
-          />
-        </div>
-        <div>
-          <label for="role" class="block text-sm font-medium text-gray-700">Register as</label>
-          <select
-            id="role"
-            [ngModel]="role"
-            (ngModelChange)="role = $event"
-            name="role"
-            class="mt-1 block w-full px-3 py-2 border border-gray-300 bg-white text-gray-900 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-          >
-            <option value="CUSTOMER">Customer</option>
-            <option value="ADMIN">Admin</option>
-          </select>
+      </div>
+
+      <!-- Password -->
+      <div>
+        <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-3">Password</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="password" class="block text-sm font-medium text-gray-700 mb-1">Password *</label>
+            <div class="relative">
+              <input
+                id="password"
+                [type]="showPassword() ? 'text' : 'password'"
+                formControlName="password"
+                class="w-full px-3 py-2 pr-10 border rounded-md text-gray-900 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+                [class.border-red-500]="isFieldInvalid('password')"
+                [class.border-gray-300]="!isFieldInvalid('password')"
+                placeholder="Create a password"
+              />
+              <button type="button" (click)="showPassword.set(!showPassword())" class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gray-600 cursor-pointer">
+                @if (showPassword()) {
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" /></svg>
+                } @else {
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
+                }
+              </button>
+            </div>
+            @if (isFieldInvalid('password')) {
+              <p class="mt-1 text-xs text-red-600">{{ getFieldError('password') }}</p>
+            }
+
+            @if (passwordValue.length > 0) {
+              <div class="mt-2 space-y-1">
+                <div class="flex items-center gap-1.5">
+                  <div class="w-1.5 h-1.5 rounded-full" [class.bg-green-500]="passwordChecks.length" [class.bg-gray-300]="!passwordChecks.length"></div>
+                  <span class="text-xs" [class.text-green-600]="passwordChecks.length" [class.text-gray-400]="!passwordChecks.length">At least 10 characters</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <div class="w-1.5 h-1.5 rounded-full" [class.bg-green-500]="passwordChecks.uppercase" [class.bg-gray-300]="!passwordChecks.uppercase"></div>
+                  <span class="text-xs" [class.text-green-600]="passwordChecks.uppercase" [class.text-gray-400]="!passwordChecks.uppercase">One uppercase letter</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <div class="w-1.5 h-1.5 rounded-full" [class.bg-green-500]="passwordChecks.lowercase" [class.bg-gray-300]="!passwordChecks.lowercase"></div>
+                  <span class="text-xs" [class.text-green-600]="passwordChecks.lowercase" [class.text-gray-400]="!passwordChecks.lowercase">One lowercase letter</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <div class="w-1.5 h-1.5 rounded-full" [class.bg-green-500]="passwordChecks.number" [class.bg-gray-300]="!passwordChecks.number"></div>
+                  <span class="text-xs" [class.text-green-600]="passwordChecks.number" [class.text-gray-400]="!passwordChecks.number">One number</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <div class="w-1.5 h-1.5 rounded-full" [class.bg-green-500]="passwordChecks.special" [class.bg-gray-300]="!passwordChecks.special"></div>
+                  <span class="text-xs" [class.text-green-600]="passwordChecks.special" [class.text-gray-400]="!passwordChecks.special">One special character (!&#64;#$%^&*)</span>
+                </div>
+              </div>
+            }
+          </div>
+
+          <div>
+            <label for="confirmPassword" class="block text-sm font-medium text-gray-700 mb-1">Confirm Password *</label>
+            <div class="relative">
+              <input
+                id="confirmPassword"
+                [type]="showConfirmPassword() ? 'text' : 'password'"
+                formControlName="confirmPassword"
+                class="w-full px-3 py-2 pr-10 border rounded-md text-gray-900 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+                [class.border-red-500]="isFieldInvalid('confirmPassword') || passwordsMismatch()"
+                [class.border-green-500]="form.get('confirmPassword')?.value && !passwordsMismatch() && !isFieldInvalid('confirmPassword')"
+                [class.border-gray-300]="!isFieldInvalid('confirmPassword') && !passwordsMismatch() && !(form.get('confirmPassword')?.value && !passwordsMismatch())"
+                placeholder="Re-enter your password"
+              />
+              <button type="button" (click)="showConfirmPassword.set(!showConfirmPassword())" class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gray-600 cursor-pointer">
+                @if (showConfirmPassword()) {
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" /></svg>
+                } @else {
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
+                }
+              </button>
+            </div>
+            @if (confirmFieldError) {
+              <p class="mt-1 text-xs text-red-600">{{ confirmFieldError }}</p>
+            } @else if (passwordsMismatch()) {
+              <p class="mt-1 text-xs text-red-600">Passwords do not match</p>
+            } @else if (form.get('confirmPassword')?.value && !passwordsMismatch() && !isFieldInvalid('confirmPassword')) {
+              <p class="mt-1 text-xs text-green-600">Passwords match</p>
+            }
+          </div>
         </div>
       </div>
 
@@ -74,7 +256,7 @@
         <button
           type="submit"
           [disabled]="loading()"
-          class="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
+          class="w-full flex justify-center py-2.5 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
         >
           @if (loading()) {
             Creating account...

@@ -7,8 +7,10 @@ import { DUMMY_USERS } from '../data/dummy-data';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
-  // TODO: Replace with actual API URL when backend is ready
-  // private readonly apiUrl = 'http://localhost:8080/api/auth';
+  // TODO: Replace with actual API URLs when backend is ready
+  // private readonly customerApiUrl = 'http://localhost:8080/api/auth/customer/login';
+  // private readonly adminApiUrl = 'http://localhost:8080/api/auth/admin/login';
+  // private readonly registerApiUrl = 'http://localhost:8080/api/auth/register';
 
   private readonly currentUser = signal<User | null>(this.loadUser());
   private readonly token = signal<string | null>(this.loadToken());
@@ -23,9 +25,11 @@ export class AuthService {
 
   constructor(private router: Router) {}
 
-  // TODO: Replace with this.http.post<AuthResponse>(`${this.apiUrl}/login`, credentials) when backend is ready
-  login(credentials: AuthRequest): Observable<AuthResponse> {
-    const user = this.users.find((u) => u.email === credentials.email);
+  // TODO: Replace with this.http.post<AuthResponse>(`${this.customerApiUrl}`, credentials) when backend is ready
+  loginCustomer(credentials: AuthRequest): Observable<AuthResponse> {
+    const user = this.users.find(
+      (u) => u.email === credentials.email && u.role === 'CUSTOMER'
+    );
     if (!user || credentials.password !== 'password123') {
       return throwError(() => ({ error: { message: 'Invalid email or password' } })).pipe(
         delay(400)
@@ -43,7 +47,29 @@ export class AuthService {
     );
   }
 
-  // TODO: Replace with this.http.post<AuthResponse>(`${this.apiUrl}/register`, data) when backend is ready
+  // TODO: Replace with this.http.post<AuthResponse>(`${this.adminApiUrl}`, credentials) when backend is ready
+  loginAdmin(credentials: AuthRequest): Observable<AuthResponse> {
+    const user = this.users.find(
+      (u) => u.email === credentials.email && u.role === 'ADMIN'
+    );
+    if (!user || credentials.password !== 'password123') {
+      return throwError(() => ({ error: { message: 'Invalid admin credentials' } })).pipe(
+        delay(400)
+      );
+    }
+
+    const response: AuthResponse = {
+      token: `dummy-jwt-token-${user.id}-${Date.now()}`,
+      user,
+    };
+
+    return of(response).pipe(
+      delay(500),
+      tap((res) => this.setSession(res))
+    );
+  }
+
+  // TODO: Replace with this.http.post<AuthResponse>(`${this.registerApiUrl}`, data) when backend is ready
   register(data: RegisterRequest): Observable<AuthResponse> {
     const exists = this.users.find((u) => u.email === data.email);
     if (exists) {
@@ -56,7 +82,7 @@ export class AuthService {
       id: Math.max(0, ...this.users.map((u) => u.id)) + 1,
       name: data.name,
       email: data.email,
-      role: data.role,
+      role: 'CUSTOMER',
     };
     this.users = [...this.users, newUser];
 

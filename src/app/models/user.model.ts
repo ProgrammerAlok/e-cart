@@ -17,9 +17,16 @@ export interface AuthRequest {
 
 export interface RegisterRequest {
   name: string;
+  country: string;
+  state: string;
+  city: string;
+  address1: string;
+  address2: string;
+  zipCode: string;
+  phoneNumber: string;
   email: string;
   password: string;
-  role: UserRole;
+  confirmPassword: string;
 }
 
 export interface AuthResponse {
