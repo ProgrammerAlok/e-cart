@@ -1,9 +1,26 @@
+export type ProductStatus = 'ACTIVE' | 'INACTIVE';
+
 export interface Product {
-  id: number;
-  name: string;
+  productId: string;
+  productName: string;
   description: string;
   price: number;
+  quantityAvailable: number;
+  categoryId: string;
+  categoryName: string;
   imageUrl: string;
-  category: string;
-  active: boolean;
+  productStatus: ProductStatus;
+  isDeleted: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface CreateProductRequest {
+  productName: string;
+  price: number;
+  description: string;
+  quantityAvailable: number;
+  categoryId: string;
+  imageUrl: string;
+  productStatus: ProductStatus;
 }

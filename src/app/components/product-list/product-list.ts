@@ -23,7 +23,7 @@ export class ProductList implements OnInit {
     this.loading.set(true);
     this.productService.getAll().subscribe({
       next: (data) => {
-        this.products.set(data.filter((p) => p.active));
+        this.products.set(data.filter((p) => p.productStatus === 'ACTIVE'));
         this.loading.set(false);
       },
       error: (err) => {

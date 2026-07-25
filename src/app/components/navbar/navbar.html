@@ -6,7 +6,8 @@
 
         @if (auth.isLoggedIn()) {
           @if (auth.isAdmin()) {
-            <a routerLink="/admin" routerLinkActive="bg-indigo-700" class="px-3 py-2 rounded-md text-sm font-medium hover:bg-indigo-700 transition-colors">Dashboard</a>
+            <a routerLink="/admin" routerLinkActive="bg-indigo-700" [routerLinkActiveOptions]="{ exact: true }" class="px-3 py-2 rounded-md text-sm font-medium hover:bg-indigo-700 transition-colors">Dashboard</a>
+            <a routerLink="/admin/categories" routerLinkActive="bg-indigo-700" class="px-3 py-2 rounded-md text-sm font-medium hover:bg-indigo-700 transition-colors">Categories</a>
           } @else {
             <a routerLink="/products" routerLinkActive="bg-indigo-700" class="px-3 py-2 rounded-md text-sm font-medium hover:bg-indigo-700 transition-colors">Products</a>
             <a routerLink="/cart" routerLinkActive="bg-indigo-700" class="px-3 py-2 rounded-md text-sm font-medium hover:bg-indigo-700 transition-colors flex items-center gap-1">

@@ -1,11 +1,14 @@
 import { Component, inject, input, output, OnInit, signal } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
+import { NgClass } from '@angular/common';
 import { ProductService } from '../../../services/product.service';
-import { Product } from '../../../models/product.model';
+import { CategoryService } from '../../../services/category.service';
+import { Product, CreateProductRequest } from '../../../models/product.model';
+import { Category } from '../../../models/category.model';
 
 @Component({
   selector: 'app-product-form',
-  imports: [FormsModule],
+  imports: [ReactiveFormsModule, NgClass],
   templateUrl: './product-form.html',
 })
 export class ProductForm implements OnInit {
@@ -13,53 +16,66 @@ export class ProductForm implements OnInit {
   saved = output<void>();
   cancelled = output<void>();
 
+  private fb = inject(FormBuilder);
   private productService = inject(ProductService);
+  private categoryService = inject(CategoryService);
 
-  name = signal('');
-  description = signal('');
-  price = signal(0);
-  imageUrl = signal('');
-  category = signal('');
-  active = signal(true);
-
+  categories = signal<Category[]>([]);
   loading = signal(false);
   error = signal('');
+
+  form = this.fb.nonNullable.group({
+    productName: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(100)]],
+    description: ['', [Validators.required, Validators.minLength(10), Validators.maxLength(500)]],
+    price: [0, [Validators.required, Validators.min(0.01)]],
+    quantityAvailable: [0, [Validators.required, Validators.min(0)]],
+    categoryId: ['', Validators.required],
+    imageUrl: ['', Validators.required],
+    productStatus: ['ACTIVE' as 'ACTIVE' | 'INACTIVE'],
+  });
 
   get isEditing(): boolean {
     return this.product() !== null;
   }
 
   ngOnInit(): void {
+    this.loadCategories();
     const p = this.product();
     if (p) {
-      this.name.set(p.name);
-      this.description.set(p.description);
-      this.price.set(p.price);
-      this.imageUrl.set(p.imageUrl);
-      this.category.set(p.category);
-      this.active.set(p.active);
+      this.form.patchValue({
+        productName: p.productName,
+        description: p.description,
+        price: p.price,
+        quantityAvailable: p.quantityAvailable,
+        categoryId: p.categoryId,
+        imageUrl: p.imageUrl,
+        productStatus: p.productStatus,
+      });
     }
   }
 
+  loadCategories(): void {
+    this.categoryService.getAll().subscribe({
+      next: (data) => this.categories.set(data),
+    });
+  }
+
   onSubmit(): void {
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      return;
+    }
+
     this.loading.set(true);
     this.error.set('');
 
-    const productData: Product = {
-      id: this.product()?.id || 0,
-      name: this.name(),
-      description: this.description(),
-      price: this.price(),
-      imageUrl: this.imageUrl(),
-      category: this.category(),
-      active: this.active(),
-    };
+    const request: CreateProductRequest = this.form.getRawValue();
 
-    const request = this.isEditing
-      ? this.productService.update(this.product()!.id, productData)
-      : this.productService.create(productData);
+    const obs = this.isEditing
+      ? this.productService.update(this.product()!.productId, request)
+      : this.productService.create(request);
 
-    request.subscribe({
+    obs.subscribe({
       next: () => {
         this.loading.set(false);
         this.saved.emit();

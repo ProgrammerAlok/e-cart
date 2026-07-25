@@ -23,10 +23,10 @@
     <div class="bg-white rounded-lg shadow-sm p-6 mb-6">
       <h2 class="text-xl font-semibold mb-4">Order Summary</h2>
       <div class="divide-y divide-gray-200">
-        @for (item of cart.cartItems(); track item.product.id) {
+        @for (item of cart.cartItems(); track item.product.productId) {
           <div class="py-3 flex justify-between items-center">
             <div>
-              <p class="font-medium text-gray-900">{{ item.product.name }}</p>
+              <p class="font-medium text-gray-900">{{ item.product.productName }}</p>
               <p class="text-sm text-gray-500">Qty: {{ item.quantity }} &times; ${{ item.product.price.toFixed(2) }}</p>
             </div>
             <span class="font-semibold">${{ (item.product.price * item.quantity).toFixed(2) }}</span>

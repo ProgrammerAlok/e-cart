@@ -15,8 +15,8 @@ export class ProductCard {
   isAdmin = input(false);
 
   edit = output<Product>();
-  delete = output<number>();
-  toggleActive = output<number>();
+  delete = output<string>();
+  toggleActive = output<string>();
 
   private cartService = inject(CartService);
   private toast = inject(ToastService);
@@ -26,7 +26,7 @@ export class ProductCard {
   addToCart(): void {
     this.cartService.addToCart(this.product());
     this.addedToCart.set(true);
-    this.toast.show(`${this.product().name} added to cart`);
+    this.toast.show(`${this.product().productName} added to cart`);
 
     setTimeout(() => this.addedToCart.set(false), 2500);
   }

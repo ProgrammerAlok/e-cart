@@ -17,8 +17,8 @@ export class OrderService {
   // TODO: Replace with this.http.post<Order>(this.apiUrl, { items: orderItems }) when backend is ready
   placeOrder(items: CartItem[]): Observable<Order> {
     const orderItems = items.map((item) => ({
-      productId: item.product.id,
-      productName: item.product.name,
+      productId: item.product.productId,
+      productName: item.product.productName,
       price: item.product.price,
       quantity: item.quantity,
     }));

@@ -53,9 +53,19 @@ export const routes: Routes = [
   },
   {
     path: 'admin',
-    loadComponent: () =>
-      import('./components/admin/dashboard/dashboard').then((m) => m.AdminDashboard),
     canActivate: [authGuard, adminGuard],
+    children: [
+      {
+        path: '',
+        loadComponent: () =>
+          import('./components/admin/dashboard/dashboard').then((m) => m.AdminDashboard),
+      },
+      {
+        path: 'categories',
+        loadComponent: () =>
+          import('./components/admin/category-management/category-management').then((m) => m.CategoryManagement),
+      },
+    ],
   },
   { path: '**', redirectTo: '/products' },
 ];

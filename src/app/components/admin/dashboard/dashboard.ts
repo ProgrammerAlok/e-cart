@@ -56,7 +56,7 @@ export class AdminDashboard implements OnInit {
     this.loadProducts();
   }
 
-  onDelete(id: number): void {
+  onDelete(id: string): void {
     if (confirm('Are you sure you want to delete this product?')) {
       this.productService.delete(id).subscribe({
         next: () => this.loadProducts(),
@@ -67,7 +67,7 @@ export class AdminDashboard implements OnInit {
     }
   }
 
-  onToggleActive(id: number): void {
+  onToggleActive(id: string): void {
     this.productService.toggleActive(id).subscribe({
       next: () => this.loadProducts(),
       error: (err) => {
