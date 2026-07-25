@@ -1,4 +1,4 @@
-<nav class="bg-indigo-600 text-white shadow-lg">
+<nav class="bg-indigo-600 text-white shadow-lg fixed top-0 left-0 right-0 z-50">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex items-center justify-between h-16">
       <div class="flex items-center gap-8">
@@ -25,8 +25,12 @@
 
       <div class="flex items-center gap-4">
         @if (auth.isLoggedIn()) {
-          <span class="text-sm text-indigo-200">{{ auth.user()?.name }}</span>
-          <span class="text-xs bg-indigo-800 px-2 py-1 rounded-full">{{ auth.user()?.role }}</span>
+          <a routerLink="/profile" class="flex items-center gap-2 hover:bg-indigo-700 px-3 py-1.5 rounded-md transition-colors cursor-pointer">
+            <div class="w-8 h-8 bg-indigo-400 rounded-full flex items-center justify-center text-sm font-bold text-white">
+              {{ auth.user()?.name?.charAt(0)?.toUpperCase() }}
+            </div>
+            <span class="text-sm font-medium hidden sm:inline">{{ auth.user()?.name }}</span>
+          </a>
           <button (click)="auth.logout()" class="bg-indigo-800 hover:bg-indigo-900 px-3 py-1.5 rounded-md text-sm font-medium transition-colors cursor-pointer">Logout</button>
         } @else {
           <a routerLink="/login" class="hover:text-indigo-200 text-sm font-medium transition-colors">Login</a>

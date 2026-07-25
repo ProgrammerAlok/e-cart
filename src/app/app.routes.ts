@@ -25,6 +25,12 @@ export const routes: Routes = [
       import('./components/cart/cart').then((m) => m.Cart),
   },
   {
+    path: 'address',
+    loadComponent: () =>
+      import('./components/address/address').then((m) => m.AddressForm),
+    canActivate: [authGuard],
+  },
+  {
     path: 'checkout',
     loadComponent: () =>
       import('./components/checkout/checkout').then((m) => m.Checkout),
@@ -34,6 +40,12 @@ export const routes: Routes = [
     path: 'orders',
     loadComponent: () =>
       import('./components/orders/orders').then((m) => m.Orders),
+    canActivate: [authGuard],
+  },
+  {
+    path: 'profile',
+    loadComponent: () =>
+      import('./components/profile/profile').then((m) => m.Profile),
     canActivate: [authGuard],
   },
   {

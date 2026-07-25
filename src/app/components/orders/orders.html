@@ -27,13 +27,24 @@
               <p class="text-xl font-bold text-indigo-600 mt-1">${{ order.totalAmount.toFixed(2) }}</p>
             </div>
           </div>
-          <div class="border-t border-gray-200 pt-3">
+          <div class="border-t border-gray-200 pt-3 mb-4">
             @for (item of order.items; track item.productId) {
               <div class="flex justify-between text-sm py-1">
                 <span class="text-gray-700">{{ item.productName }} &times; {{ item.quantity }}</span>
                 <span class="text-gray-900 font-medium">${{ (item.price * item.quantity).toFixed(2) }}</span>
               </div>
             }
+          </div>
+          <div class="flex justify-end">
+            <button
+              (click)="downloadInvoice(order)"
+              class="inline-flex items-center gap-2 text-sm text-indigo-600 hover:text-indigo-500 font-medium transition-colors cursor-pointer"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              Download Invoice
+            </button>
           </div>
         </div>
       }

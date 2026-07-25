@@ -71,6 +71,21 @@ export class AuthService {
     );
   }
 
+  // TODO: Replace with this.http.put<User>(`${this.apiUrl}/profile`, data) when backend is ready
+  updateProfile(data: { name: string; email: string }): Observable<User> {
+    const current = this.currentUser();
+    if (!current) {
+      return throwError(() => ({ error: { message: 'Not logged in' } }));
+    }
+
+    const updated: User = { ...current, name: data.name, email: data.email };
+    this.users = this.users.map((u) => (u.id === current.id ? updated : u));
+    this.currentUser.set(updated);
+    localStorage.setItem('user', JSON.stringify(updated));
+
+    return of(updated).pipe(delay(400));
+  }
+
   logout(): void {
     localStorage.removeItem('token');
     localStorage.removeItem('user');

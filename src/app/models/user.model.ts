@@ -1,3 +1,5 @@
+import { Address } from './address.model';
+
 export type UserRole = 'CUSTOMER' | 'ADMIN';
 
 export interface User {
@@ -5,6 +7,7 @@ export interface User {
   name: string;
   email: string;
   role: UserRole;
+  address?: Address;
 }
 
 export interface AuthRequest {
