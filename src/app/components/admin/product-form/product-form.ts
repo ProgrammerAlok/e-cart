@@ -5,10 +5,11 @@ import { ProductService } from '../../../services/product.service';
 import { CategoryService } from '../../../services/category.service';
 import { Product, CreateProductRequest } from '../../../models/product.model';
 import { Category } from '../../../models/category.model';
+import { ConfirmDialog } from '../../confirm-dialog/confirm-dialog';
 
 @Component({
   selector: 'app-product-form',
-  imports: [ReactiveFormsModule, NgClass],
+  imports: [ReactiveFormsModule, NgClass, ConfirmDialog],
   templateUrl: './product-form.html',
 })
 export class ProductForm implements OnInit {
@@ -23,6 +24,9 @@ export class ProductForm implements OnInit {
   categories = signal<Category[]>([]);
   loading = signal(false);
   error = signal('');
+
+  showSaveConfirm = signal(false);
+  pendingRequest = signal<CreateProductRequest | null>(null);
 
   form = this.fb.nonNullable.group({
     productName: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(100)]],
@@ -66,16 +70,18 @@ export class ProductForm implements OnInit {
       return;
     }
 
+    const request: CreateProductRequest = this.form.getRawValue();
+
+    if (this.isEditing) {
+      this.pendingRequest.set(request);
+      this.showSaveConfirm.set(true);
+      return;
+    }
+
     this.loading.set(true);
     this.error.set('');
 
-    const request: CreateProductRequest = this.form.getRawValue();
-
-    const obs = this.isEditing
-      ? this.productService.update(this.product()!.productId, request)
-      : this.productService.create(request);
-
-    obs.subscribe({
+    this.productService.create(request).subscribe({
       next: () => {
         this.loading.set(false);
         this.saved.emit();
@@ -85,5 +91,30 @@ export class ProductForm implements OnInit {
         this.error.set(err.error?.message || 'Failed to save product');
       },
     });
+  }
+
+  confirmSave(): void {
+    const request = this.pendingRequest();
+    if (!request) return;
+    this.showSaveConfirm.set(false);
+    this.loading.set(true);
+    this.error.set('');
+    this.productService.update(this.product()!.productId, request).subscribe({
+      next: () => {
+        this.loading.set(false);
+        this.pendingRequest.set(null);
+        this.saved.emit();
+      },
+      error: (err) => {
+        this.loading.set(false);
+        this.pendingRequest.set(null);
+        this.error.set(err.error?.message || 'Failed to save product');
+      },
+    });
+  }
+
+  cancelSave(): void {
+    this.showSaveConfirm.set(false);
+    this.pendingRequest.set(null);
   }
 }

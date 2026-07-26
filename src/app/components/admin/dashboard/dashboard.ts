@@ -3,10 +3,11 @@ import { ProductService } from '../../../services/product.service';
 import { Product } from '../../../models/product.model';
 import { ProductCard } from '../../product-list/product-card';
 import { ProductForm } from '../product-form/product-form';
+import { ConfirmDialog } from '../../confirm-dialog/confirm-dialog';
 
 @Component({
   selector: 'app-admin-dashboard',
-  imports: [ProductCard, ProductForm],
+  imports: [ProductCard, ProductForm, ConfirmDialog],
   templateUrl: './dashboard.html',
 })
 export class AdminDashboard implements OnInit {
@@ -17,6 +18,9 @@ export class AdminDashboard implements OnInit {
   error = signal('');
   showForm = signal(false);
   editingProduct = signal<Product | null>(null);
+
+  showDeleteConfirm = signal(false);
+  pendingDeleteId = signal<string | null>(null);
 
   ngOnInit(): void {
     this.loadProducts();
@@ -57,14 +61,29 @@ export class AdminDashboard implements OnInit {
   }
 
   onDelete(id: string): void {
-    if (confirm('Are you sure you want to delete this product?')) {
-      this.productService.delete(id).subscribe({
-        next: () => this.loadProducts(),
-        error: (err) => {
-          this.error.set(err.error?.message || 'Failed to delete product');
-        },
-      });
-    }
+    this.pendingDeleteId.set(id);
+    this.showDeleteConfirm.set(true);
+  }
+
+  confirmDelete(): void {
+    const id = this.pendingDeleteId();
+    if (!id) return;
+    this.showDeleteConfirm.set(false);
+    this.productService.delete(id).subscribe({
+      next: () => {
+        this.pendingDeleteId.set(null);
+        this.loadProducts();
+      },
+      error: (err) => {
+        this.pendingDeleteId.set(null);
+        this.error.set(err.error?.message || 'Failed to delete product');
+      },
+    });
+  }
+
+  cancelDelete(): void {
+    this.showDeleteConfirm.set(false);
+    this.pendingDeleteId.set(null);
   }
 
   onToggleActive(id: string): void {

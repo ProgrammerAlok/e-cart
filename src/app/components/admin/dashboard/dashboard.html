@@ -46,4 +46,15 @@
       }
     </div>
   }
+
+  <app-confirm-dialog
+    [visible]="showDeleteConfirm()"
+    [title]="'Delete Product'"
+    [message]="'Are you sure you want to delete this product? This action cannot be undone.'"
+    [confirmText]="'Delete'"
+    [cancelText]="'Cancel'"
+    [dangerMode]="true"
+    (confirmed)="confirmDelete()"
+    (cancelled)="cancelDelete()"
+  />
 </div>

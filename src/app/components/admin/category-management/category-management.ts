@@ -2,10 +2,11 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CategoryService } from '../../../services/category.service';
 import { Category, CreateCategoryRequest } from '../../../models/category.model';
+import { ConfirmDialog } from '../../confirm-dialog/confirm-dialog';
 
 @Component({
   selector: 'app-category-management',
-  imports: [FormsModule],
+  imports: [FormsModule, ConfirmDialog],
   templateUrl: './category-management.html',
 })
 export class CategoryManagement implements OnInit {
@@ -23,6 +24,12 @@ export class CategoryManagement implements OnInit {
   formDescription = signal('');
   formLoading = signal(false);
   formError = signal('');
+
+  showDeleteConfirm = signal(false);
+  pendingDeleteCategory = signal<Category | null>(null);
+
+  showEditConfirm = signal(false);
+  pendingEditRequest = signal<CreateCategoryRequest | null>(null);
 
   get isEditing(): boolean {
     return this.editingCategory() !== null;
@@ -79,16 +86,19 @@ export class CategoryManagement implements OnInit {
       description: this.formDescription(),
     };
 
-    const obs = wasEditing
-      ? this.categoryService.update(this.editingCategory()!.id, request)
-      : this.categoryService.create(request);
+    if (wasEditing) {
+      this.pendingEditRequest.set(request);
+      this.showEditConfirm.set(true);
+      this.formLoading.set(false);
+      return;
+    }
 
-    obs.subscribe({
+    this.categoryService.create(request).subscribe({
       next: () => {
         this.formLoading.set(false);
         this.showForm.set(false);
         this.editingCategory.set(null);
-        this.success.set(wasEditing ? 'Category updated successfully' : 'Category created successfully');
+        this.success.set('Category created successfully');
         this.loadCategories();
         setTimeout(() => this.success.set(''), 3000);
       },
@@ -99,18 +109,59 @@ export class CategoryManagement implements OnInit {
     });
   }
 
+  confirmEdit(): void {
+    const request = this.pendingEditRequest();
+    if (!request) return;
+    this.showEditConfirm.set(false);
+    this.formLoading.set(true);
+    this.categoryService.update(this.editingCategory()!.id, request).subscribe({
+      next: () => {
+        this.formLoading.set(false);
+        this.showForm.set(false);
+        this.editingCategory.set(null);
+        this.pendingEditRequest.set(null);
+        this.success.set('Category updated successfully');
+        this.loadCategories();
+        setTimeout(() => this.success.set(''), 3000);
+      },
+      error: (err) => {
+        this.formLoading.set(false);
+        this.pendingEditRequest.set(null);
+        this.formError.set(err.error?.message || 'Failed to save category');
+      },
+    });
+  }
+
+  cancelEdit(): void {
+    this.showEditConfirm.set(false);
+    this.pendingEditRequest.set(null);
+  }
+
   onDelete(category: Category): void {
-    if (confirm(`Are you sure you want to delete "${category.categoryName}"?`)) {
-      this.categoryService.delete(category.id).subscribe({
-        next: () => {
-          this.success.set('Category deleted successfully');
-          this.loadCategories();
-          setTimeout(() => this.success.set(''), 3000);
-        },
-        error: (err) => {
-          this.error.set(err.error?.message || 'Failed to delete category');
-        },
-      });
-    }
+    this.pendingDeleteCategory.set(category);
+    this.showDeleteConfirm.set(true);
+  }
+
+  confirmDelete(): void {
+    const category = this.pendingDeleteCategory();
+    if (!category) return;
+    this.showDeleteConfirm.set(false);
+    this.categoryService.delete(category.id).subscribe({
+      next: () => {
+        this.pendingDeleteCategory.set(null);
+        this.success.set('Category deleted successfully');
+        this.loadCategories();
+        setTimeout(() => this.success.set(''), 3000);
+      },
+      error: (err) => {
+        this.pendingDeleteCategory.set(null);
+        this.error.set(err.error?.message || 'Failed to delete category');
+      },
+    });
+  }
+
+  cancelDelete(): void {
+    this.showDeleteConfirm.set(false);
+    this.pendingDeleteCategory.set(null);
   }
 }

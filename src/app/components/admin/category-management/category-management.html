@@ -135,4 +135,26 @@
       </table>
     </div>
   }
+
+  <app-confirm-dialog
+    [visible]="showDeleteConfirm()"
+    [title]="'Delete Category'"
+    [message]="'Are you sure you want to delete \'' + (pendingDeleteCategory()?.categoryName ?? '') + '\'? This action cannot be undone.'"
+    [confirmText]="'Delete'"
+    [cancelText]="'Cancel'"
+    [dangerMode]="true"
+    (confirmed)="confirmDelete()"
+    (cancelled)="cancelDelete()"
+  />
+
+  <app-confirm-dialog
+    [visible]="showEditConfirm()"
+    [title]="'Save Changes'"
+    [message]="'Are you sure you want to update this category?'"
+    [confirmText]="'Save'"
+    [cancelText]="'Cancel'"
+    [dangerMode]="false"
+    (confirmed)="confirmEdit()"
+    (cancelled)="cancelEdit()"
+  />
 </div>

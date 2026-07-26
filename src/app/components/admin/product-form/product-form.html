@@ -111,4 +111,15 @@
       </button>
     </div>
   </form>
+
+  <app-confirm-dialog
+    [visible]="showSaveConfirm()"
+    [title]="'Save Changes'"
+    [message]="'Are you sure you want to update this product?'"
+    [confirmText]="'Save'"
+    [cancelText]="'Cancel'"
+    [dangerMode]="false"
+    (confirmed)="confirmSave()"
+    (cancelled)="cancelSave()"
+  />
 </div>
