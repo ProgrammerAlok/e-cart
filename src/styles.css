@@ -41,6 +41,20 @@
   --radius-2xl: 2rem;
 }
 
+:root {
+  --theme-bg-base: #FFFFFF;
+  --theme-bg-surface: #F8FAFC;
+  --theme-bg-card: #FFFFFF;
+  --theme-text-main: #0F172A;
+  --theme-text-muted: #64748B;
+  --theme-cta-bg: #0F172A;
+  --theme-cta-text: #FFFFFF;
+  --theme-border: #E2E8F0;
+  --theme-badge-bg: #F1F5F9;
+  --theme-badge-text: #0F172A;
+  --theme-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.05);
+}
+
 .dark {
   --color-surface: #1a1a2e;
   --color-surface-dim: #141428;
@@ -54,15 +68,29 @@
   --color-on-surface: #e2e2f0;
   --color-on-surface-variant: #a8a8c8;
   --color-background: #1a1a2e;
+
+  --theme-bg-base: #090D16;
+  --theme-bg-surface: #0F172A;
+  --theme-bg-card: #0F172A;
+  --theme-text-main: #F8FAFC;
+  --theme-text-muted: #94A3B8;
+  --theme-cta-bg: #38BDF8;
+  --theme-cta-text: #0F172A;
+  --theme-border: #1E293B;
+  --theme-badge-bg: #1E293B;
+  --theme-badge-text: #38BDF8;
+  --theme-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.3);
 }
 
 body {
-  background-color: #e8eaf0;
+  background-color: var(--theme-bg-base);
+  color: var(--theme-text-main);
   font-family: 'Plus Jakarta Sans', sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .dark body {
-  background-color: #1a1a2e;
+  background-color: var(--theme-bg-base);
 }
 
 .neo-raised {
@@ -183,4 +211,65 @@ textarea:focus {
 
 .dark .mat-mdc-paginator {
   background: var(--color-surface);
+}
+
+.store-heading {
+  font-family: 'Playfair Display', serif;
+}
+
+.store-card {
+  background-color: var(--theme-bg-card);
+  border: 1px solid var(--theme-border);
+  border-radius: 12px;
+  box-shadow: var(--theme-shadow);
+}
+
+.store-surface {
+  background-color: var(--theme-bg-surface);
+}
+
+.store-btn-primary {
+  background-color: var(--theme-cta-bg);
+  color: var(--theme-cta-text);
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.store-btn-primary:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.store-btn-secondary {
+  background-color: transparent;
+  color: var(--theme-text-main);
+  border: 1px solid var(--theme-border);
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.store-btn-secondary:hover {
+  border-color: var(--theme-text-main);
+  background-color: var(--theme-bg-surface);
+}
+
+.store-badge {
+  background-color: var(--theme-badge-bg);
+  color: var(--theme-badge-text);
+  border-radius: 8px;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.store-link {
+  color: var(--theme-cta-bg);
+  font-weight: 600;
+  transition: opacity 0.2s;
+}
+
+.store-link:hover {
+  opacity: 0.7;
 }

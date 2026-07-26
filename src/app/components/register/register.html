@@ -1,166 +1,166 @@
-<div class="min-h-screen bg-surface py-12 px-4 sm:px-8">
+<div class="min-h-screen bg-[var(--theme-bg-base)] py-12 px-4 sm:px-8">
   <div class="max-w-2xl mx-auto">
     <div class="text-center mb-8">
-      <h1 class="text-3xl font-headline font-bold text-primary tracking-tight">E-Cart</h1>
-      <p class="text-on-surface-variant mt-2 font-medium">Create an account to start shopping.</p>
+      <h1 class="text-3xl store-heading font-bold text-[var(--theme-text-main)] tracking-tight">E-Cart</h1>
+      <p class="text-[var(--theme-text-muted)] mt-2 font-medium">Create an account to start shopping.</p>
     </div>
-    <div class="bg-surface rounded-xl p-8 neo-raised">
-      <h2 class="text-2xl font-headline font-semibold mb-6 text-on-surface text-center">Sign Up</h2>
+    <div class="store-card p-8">
+      <h2 class="text-2xl store-heading font-semibold mb-6 text-[var(--theme-text-main)] text-center">Sign Up</h2>
       <form [formGroup]="form" class="space-y-6" (ngSubmit)="onSubmit()">
         @if (error()) {
-          <div class="bg-error-container text-on-error-container px-4 py-3 neo-inset rounded-xl text-sm font-medium">
+          <div class="bg-red-50 text-red-700 px-4 py-3 rounded-xl text-sm font-medium border border-red-200">
             {{ error() }}
           </div>
         }
 
         <div>
-          <h3 class="text-sm font-semibold text-on-surface-variant uppercase tracking-wide mb-4">Personal Information</h3>
+          <h3 class="text-sm font-semibold text-[var(--theme-text-muted)] uppercase tracking-wide mb-4">Personal Information</h3>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div class="sm:col-span-2">
-              <label class="block text-sm font-medium text-on-surface-variant mb-2" for="name">Full Name *</label>
+              <label class="block text-sm font-medium text-[var(--theme-text-muted)] mb-2" for="name">Full Name *</label>
               <div class="relative">
-                <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-on-surface-variant material-symbols-outlined">person</span>
-                <input id="name" type="text" formControlName="name" class="w-full pl-10 pr-4 py-3 rounded-xl bg-surface neo-inset text-on-surface placeholder:text-on-surface-variant/50 focus:ring-0 border-none" placeholder="John Doe" />
+                <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-[var(--theme-text-muted)] material-symbols-outlined">person</span>
+                <input id="name" type="text" formControlName="name" class="w-full pl-10 pr-4 py-3 rounded-xl border border-[var(--theme-border)] bg-[var(--theme-bg-card)] text-[var(--theme-text-main)] placeholder:text-[var(--theme-text-muted)]/50 focus:outline-none focus:ring-0" placeholder="John Doe" />
               </div>
               @if (isFieldInvalid('name')) {
-                <p class="mt-1 text-xs text-error font-medium">{{ getFieldError('name') }}</p>
+                <p class="mt-1 text-xs text-red-600 font-medium">{{ getFieldError('name') }}</p>
               }
             </div>
 
             <div>
-              <label class="block text-sm font-medium text-on-surface-variant mb-2" for="email">Email *</label>
+              <label class="block text-sm font-medium text-[var(--theme-text-muted)] mb-2" for="email">Email *</label>
               <div class="relative">
-                <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-on-surface-variant material-symbols-outlined">mail</span>
-                <input id="email" type="email" formControlName="email" class="w-full pl-10 pr-4 py-3 rounded-xl bg-surface neo-inset text-on-surface placeholder:text-on-surface-variant/50 focus:ring-0 border-none" placeholder="you@example.com" />
+                <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-[var(--theme-text-muted)] material-symbols-outlined">mail</span>
+                <input id="email" type="email" formControlName="email" class="w-full pl-10 pr-4 py-3 rounded-xl border border-[var(--theme-border)] bg-[var(--theme-bg-card)] text-[var(--theme-text-main)] placeholder:text-[var(--theme-text-muted)]/50 focus:outline-none focus:ring-0" placeholder="you@example.com" />
               </div>
               @if (isFieldInvalid('email')) {
-                <p class="mt-1 text-xs text-error font-medium">{{ getFieldError('email') }}</p>
+                <p class="mt-1 text-xs text-red-600 font-medium">{{ getFieldError('email') }}</p>
               }
             </div>
 
             <div>
-              <label class="block text-sm font-medium text-on-surface-variant mb-2" for="phoneNumber">Phone Number *</label>
+              <label class="block text-sm font-medium text-[var(--theme-text-muted)] mb-2" for="phoneNumber">Phone Number *</label>
               <div class="relative">
-                <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-on-surface-variant material-symbols-outlined">call</span>
-                <input id="phoneNumber" type="tel" formControlName="phoneNumber" class="w-full pl-10 pr-4 py-3 rounded-xl bg-surface neo-inset text-on-surface placeholder:text-on-surface-variant/50 focus:ring-0 border-none" placeholder="8436869329" />
+                <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-[var(--theme-text-muted)] material-symbols-outlined">call</span>
+                <input id="phoneNumber" type="tel" formControlName="phoneNumber" class="w-full pl-10 pr-4 py-3 rounded-xl border border-[var(--theme-border)] bg-[var(--theme-bg-card)] text-[var(--theme-text-main)] placeholder:text-[var(--theme-text-muted)]/50 focus:outline-none focus:ring-0" placeholder="8436869329" />
               </div>
               @if (isFieldInvalid('phoneNumber')) {
-                <p class="mt-1 text-xs text-error font-medium">{{ getFieldError('phoneNumber') }}</p>
+                <p class="mt-1 text-xs text-red-600 font-medium">{{ getFieldError('phoneNumber') }}</p>
               }
             </div>
           </div>
         </div>
 
         <div>
-          <h3 class="text-sm font-semibold text-on-surface-variant uppercase tracking-wide mb-4">Address</h3>
+          <h3 class="text-sm font-semibold text-[var(--theme-text-muted)] uppercase tracking-wide mb-4">Address</h3>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div>
-              <label class="block text-sm font-medium text-on-surface-variant mb-2" for="country">Country *</label>
+              <label class="block text-sm font-medium text-[var(--theme-text-muted)] mb-2" for="country">Country *</label>
               <div class="relative">
-                <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-on-surface-variant material-symbols-outlined">flag</span>
-                <input id="country" type="text" formControlName="country" class="w-full pl-10 pr-4 py-3 rounded-xl bg-surface neo-inset text-on-surface placeholder:text-on-surface-variant/50 focus:ring-0 border-none" placeholder="India" />
+                <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-[var(--theme-text-muted)] material-symbols-outlined">flag</span>
+                <input id="country" type="text" formControlName="country" class="w-full pl-10 pr-4 py-3 rounded-xl border border-[var(--theme-border)] bg-[var(--theme-bg-card)] text-[var(--theme-text-main)] placeholder:text-[var(--theme-text-muted)]/50 focus:outline-none focus:ring-0" placeholder="India" />
               </div>
             </div>
             <div>
-              <label class="block text-sm font-medium text-on-surface-variant mb-2" for="state">State *</label>
+              <label class="block text-sm font-medium text-[var(--theme-text-muted)] mb-2" for="state">State *</label>
               <div class="relative">
-                <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-on-surface-variant material-symbols-outlined">map</span>
-                <input id="state" type="text" formControlName="state" class="w-full pl-10 pr-4 py-3 rounded-xl bg-surface neo-inset text-on-surface placeholder:text-on-surface-variant/50 focus:ring-0 border-none" placeholder="Maharashtra" />
+                <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-[var(--theme-text-muted)] material-symbols-outlined">map</span>
+                <input id="state" type="text" formControlName="state" class="w-full pl-10 pr-4 py-3 rounded-xl border border-[var(--theme-border)] bg-[var(--theme-bg-card)] text-[var(--theme-text-main)] placeholder:text-[var(--theme-text-muted)]/50 focus:outline-none focus:ring-0" placeholder="Maharashtra" />
               </div>
             </div>
             <div>
-              <label class="block text-sm font-medium text-on-surface-variant mb-2" for="city">City *</label>
+              <label class="block text-sm font-medium text-[var(--theme-text-muted)] mb-2" for="city">City *</label>
               <div class="relative">
-                <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-on-surface-variant material-symbols-outlined">location_city</span>
-                <input id="city" type="text" formControlName="city" class="w-full pl-10 pr-4 py-3 rounded-xl bg-surface neo-inset text-on-surface placeholder:text-on-surface-variant/50 focus:ring-0 border-none" placeholder="Mumbai" />
+                <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-[var(--theme-text-muted)] material-symbols-outlined">location_city</span>
+                <input id="city" type="text" formControlName="city" class="w-full pl-10 pr-4 py-3 rounded-xl border border-[var(--theme-border)] bg-[var(--theme-bg-card)] text-[var(--theme-text-main)] placeholder:text-[var(--theme-text-muted)]/50 focus:outline-none focus:ring-0" placeholder="Mumbai" />
               </div>
             </div>
             <div>
-              <label class="block text-sm font-medium text-on-surface-variant mb-2" for="zipCode">ZIP Code *</label>
+              <label class="block text-sm font-medium text-[var(--theme-text-muted)] mb-2" for="zipCode">ZIP Code *</label>
               <div class="relative">
-                <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-on-surface-variant material-symbols-outlined">pin</span>
-                <input id="zipCode" type="text" formControlName="zipCode" class="w-full pl-10 pr-4 py-3 rounded-xl bg-surface neo-inset text-on-surface placeholder:text-on-surface-variant/50 focus:ring-0 border-none" placeholder="400001" />
+                <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-[var(--theme-text-muted)] material-symbols-outlined">pin</span>
+                <input id="zipCode" type="text" formControlName="zipCode" class="w-full pl-10 pr-4 py-3 rounded-xl border border-[var(--theme-border)] bg-[var(--theme-bg-card)] text-[var(--theme-text-main)] placeholder:text-[var(--theme-text-muted)]/50 focus:outline-none focus:ring-0" placeholder="400001" />
               </div>
             </div>
             <div class="sm:col-span-2">
-              <label class="block text-sm font-medium text-on-surface-variant mb-2" for="address1">Address Line 1 *</label>
+              <label class="block text-sm font-medium text-[var(--theme-text-muted)] mb-2" for="address1">Address Line 1 *</label>
               <div class="relative">
-                <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-on-surface-variant material-symbols-outlined">location_on</span>
-                <input id="address1" type="text" formControlName="address1" class="w-full pl-10 pr-4 py-3 rounded-xl bg-surface neo-inset text-on-surface placeholder:text-on-surface-variant/50 focus:ring-0 border-none" placeholder="123 Main Street" />
+                <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-[var(--theme-text-muted)] material-symbols-outlined">location_on</span>
+                <input id="address1" type="text" formControlName="address1" class="w-full pl-10 pr-4 py-3 rounded-xl border border-[var(--theme-border)] bg-[var(--theme-bg-card)] text-[var(--theme-text-main)] placeholder:text-[var(--theme-text-muted)]/50 focus:outline-none focus:ring-0" placeholder="123 Main Street" />
               </div>
             </div>
             <div class="sm:col-span-2">
-              <label class="block text-sm font-medium text-on-surface-variant mb-2" for="address2">Address Line 2</label>
+              <label class="block text-sm font-medium text-[var(--theme-text-muted)] mb-2" for="address2">Address Line 2</label>
               <div class="relative">
-                <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-on-surface-variant material-symbols-outlined">home</span>
-                <input id="address2" type="text" formControlName="address2" class="w-full pl-10 pr-4 py-3 rounded-xl bg-surface neo-inset text-on-surface placeholder:text-on-surface-variant/50 focus:ring-0 border-none" placeholder="Apartment, suite, etc. (optional)" />
+                <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-[var(--theme-text-muted)] material-symbols-outlined">home</span>
+                <input id="address2" type="text" formControlName="address2" class="w-full pl-10 pr-4 py-3 rounded-xl border border-[var(--theme-border)] bg-[var(--theme-bg-card)] text-[var(--theme-text-main)] placeholder:text-[var(--theme-text-muted)]/50 focus:outline-none focus:ring-0" placeholder="Apartment, suite, etc. (optional)" />
               </div>
             </div>
           </div>
         </div>
 
         <div>
-          <h3 class="text-sm font-semibold text-on-surface-variant uppercase tracking-wide mb-4">Password</h3>
+          <h3 class="text-sm font-semibold text-[var(--theme-text-muted)] uppercase tracking-wide mb-4">Password</h3>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div>
-              <label class="block text-sm font-medium text-on-surface-variant mb-2" for="password">Password *</label>
+              <label class="block text-sm font-medium text-[var(--theme-text-muted)] mb-2" for="password">Password *</label>
               <div class="relative">
-                <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-on-surface-variant material-symbols-outlined">lock</span>
-                <input [type]="showPassword() ? 'text' : 'password'" id="password" formControlName="password" class="w-full pl-10 pr-10 py-3 rounded-xl bg-surface neo-inset text-on-surface placeholder:text-on-surface-variant/50 focus:ring-0 border-none" placeholder="••••••••" />
-                <button type="button" (click)="showPassword.set(!showPassword())" class="absolute inset-y-0 right-0 pr-3 flex items-center text-on-surface-variant hover:text-primary cursor-pointer">
+                <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-[var(--theme-text-muted)] material-symbols-outlined">lock</span>
+                <input [type]="showPassword() ? 'text' : 'password'" id="password" formControlName="password" class="w-full pl-10 pr-10 py-3 rounded-xl border border-[var(--theme-border)] bg-[var(--theme-bg-card)] text-[var(--theme-text-main)] placeholder:text-[var(--theme-text-muted)]/50 focus:outline-none focus:ring-0" placeholder="••••••••" />
+                <button type="button" (click)="showPassword.set(!showPassword())" class="absolute inset-y-0 right-0 pr-3 flex items-center text-[var(--theme-text-muted)] hover:text-[var(--theme-text-main)] cursor-pointer">
                   <span class="material-symbols-outlined">{{ showPassword() ? 'visibility' : 'visibility_off' }}</span>
                 </button>
               </div>
               @if (isFieldInvalid('password')) {
-                <p class="mt-1 text-xs text-error font-medium">{{ getFieldError('password') }}</p>
+                <p class="mt-1 text-xs text-red-600 font-medium">{{ getFieldError('password') }}</p>
               }
               @if (passwordValue.length > 0) {
                 <div class="mt-3 space-y-1.5">
                   <div class="flex items-center gap-2">
-                    <div class="w-2 h-2 rounded-full transition-colors" [class.neo-inset]="!passwordChecks.length" [class.text-primary]="passwordChecks.length" [class.text-on-surface-variant]="!passwordChecks.length"><span *ngIf="passwordChecks.length" class="material-symbols-outlined text-[8px] flex items-center justify-center" style="font-variation-settings:'FILL' 1;">check</span></div>
-                    <span class="text-xs" [class.text-on-surface]="passwordChecks.length" [class.text-on-surface-variant]="!passwordChecks.length">At least 10 characters</span>
+                    <div class="w-2 h-2 rounded-full transition-colors border border-[var(--theme-border)]" [class.bg-[var(--theme-cta-bg)]]="passwordChecks.length" [class.text-white]="passwordChecks.length"><span *ngIf="passwordChecks.length" class="material-symbols-outlined text-[8px] flex items-center justify-center" style="font-variation-settings:'FILL' 1;">check</span></div>
+                    <span class="text-xs" [class.text-[var(--theme-text-main)]]="passwordChecks.length" [class.text-[var(--theme-text-muted)]]="!passwordChecks.length">At least 10 characters</span>
                   </div>
                   <div class="flex items-center gap-2">
-                    <div class="w-2 h-2 rounded-full transition-colors" [class.neo-inset]="!passwordChecks.uppercase" [class.text-primary]="passwordChecks.uppercase" [class.text-on-surface-variant]="!passwordChecks.uppercase"><span *ngIf="passwordChecks.uppercase" class="material-symbols-outlined text-[8px] flex items-center justify-center" style="font-variation-settings:'FILL' 1;">check</span></div>
-                    <span class="text-xs" [class.text-on-surface]="passwordChecks.uppercase" [class.text-on-surface-variant]="!passwordChecks.uppercase">One uppercase letter</span>
+                    <div class="w-2 h-2 rounded-full transition-colors border border-[var(--theme-border)]" [class.bg-[var(--theme-cta-bg)]]="passwordChecks.uppercase" [class.text-white]="passwordChecks.uppercase"><span *ngIf="passwordChecks.uppercase" class="material-symbols-outlined text-[8px] flex items-center justify-center" style="font-variation-settings:'FILL' 1;">check</span></div>
+                    <span class="text-xs" [class.text-[var(--theme-text-main)]]="passwordChecks.uppercase" [class.text-[var(--theme-text-muted)]]="!passwordChecks.uppercase">One uppercase letter</span>
                   </div>
                   <div class="flex items-center gap-2">
-                    <div class="w-2 h-2 rounded-full transition-colors" [class.neo-inset]="!passwordChecks.lowercase" [class.text-primary]="passwordChecks.lowercase" [class.text-on-surface-variant]="!passwordChecks.lowercase"><span *ngIf="passwordChecks.lowercase" class="material-symbols-outlined text-[8px] flex items-center justify-center" style="font-variation-settings:'FILL' 1;">check</span></div>
-                    <span class="text-xs" [class.text-on-surface]="passwordChecks.lowercase" [class.text-on-surface-variant]="!passwordChecks.lowercase">One lowercase letter</span>
+                    <div class="w-2 h-2 rounded-full transition-colors border border-[var(--theme-border)]" [class.bg-[var(--theme-cta-bg)]]="passwordChecks.lowercase" [class.text-white]="passwordChecks.lowercase"><span *ngIf="passwordChecks.lowercase" class="material-symbols-outlined text-[8px] flex items-center justify-center" style="font-variation-settings:'FILL' 1;">check</span></div>
+                    <span class="text-xs" [class.text-[var(--theme-text-main)]]="passwordChecks.lowercase" [class.text-[var(--theme-text-muted)]]="!passwordChecks.lowercase">One lowercase letter</span>
                   </div>
                   <div class="flex items-center gap-2">
-                    <div class="w-2 h-2 rounded-full transition-colors" [class.neo-inset]="!passwordChecks.number" [class.text-primary]="passwordChecks.number" [class.text-on-surface-variant]="!passwordChecks.number"><span *ngIf="passwordChecks.number" class="material-symbols-outlined text-[8px] flex items-center justify-center" style="font-variation-settings:'FILL' 1;">check</span></div>
-                    <span class="text-xs" [class.text-on-surface]="passwordChecks.number" [class.text-on-surface-variant]="!passwordChecks.number">One number</span>
+                    <div class="w-2 h-2 rounded-full transition-colors border border-[var(--theme-border)]" [class.bg-[var(--theme-cta-bg)]]="passwordChecks.number" [class.text-white]="passwordChecks.number"><span *ngIf="passwordChecks.number" class="material-symbols-outlined text-[8px] flex items-center justify-center" style="font-variation-settings:'FILL' 1;">check</span></div>
+                    <span class="text-xs" [class.text-[var(--theme-text-main)]]="passwordChecks.number" [class.text-[var(--theme-text-muted)]]="!passwordChecks.number">One number</span>
                   </div>
                   <div class="flex items-center gap-2">
-                    <div class="w-2 h-2 rounded-full transition-colors" [class.neo-inset]="!passwordChecks.special" [class.text-primary]="passwordChecks.special" [class.text-on-surface-variant]="!passwordChecks.special"><span *ngIf="passwordChecks.special" class="material-symbols-outlined text-[8px] flex items-center justify-center" style="font-variation-settings:'FILL' 1;">check</span></div>
-                    <span class="text-xs" [class.text-on-surface]="passwordChecks.special" [class.text-on-surface-variant]="!passwordChecks.special">One special character (!&#64;#$%^&*)</span>
+                    <div class="w-2 h-2 rounded-full transition-colors border border-[var(--theme-border)]" [class.bg-[var(--theme-cta-bg)]]="passwordChecks.special" [class.text-white]="passwordChecks.special"><span *ngIf="passwordChecks.special" class="material-symbols-outlined text-[8px] flex items-center justify-center" style="font-variation-settings:'FILL' 1;">check</span></div>
+                    <span class="text-xs" [class.text-[var(--theme-text-main)]]="passwordChecks.special" [class.text-[var(--theme-text-muted)]]="!passwordChecks.special">One special character (!&#64;#$%^&*)</span>
                   </div>
                 </div>
               }
             </div>
 
             <div>
-              <label class="block text-sm font-medium text-on-surface-variant mb-2" for="confirmPassword">Confirm Password *</label>
+              <label class="block text-sm font-medium text-[var(--theme-text-muted)] mb-2" for="confirmPassword">Confirm Password *</label>
               <div class="relative">
-                <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-on-surface-variant material-symbols-outlined">lock_reset</span>
-                <input [type]="showConfirmPassword() ? 'text' : 'password'" id="confirmPassword" formControlName="confirmPassword" class="w-full pl-10 pr-10 py-3 rounded-xl bg-surface neo-inset text-on-surface placeholder:text-on-surface-variant/50 focus:ring-0 border-none" placeholder="••••••••" />
-                <button type="button" (click)="showConfirmPassword.set(!showConfirmPassword())" class="absolute inset-y-0 right-0 pr-3 flex items-center text-on-surface-variant hover:text-primary cursor-pointer">
+                <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-[var(--theme-text-muted)] material-symbols-outlined">lock_reset</span>
+                <input [type]="showConfirmPassword() ? 'text' : 'password'" id="confirmPassword" formControlName="confirmPassword" class="w-full pl-10 pr-10 py-3 rounded-xl border border-[var(--theme-border)] bg-[var(--theme-bg-card)] text-[var(--theme-text-main)] placeholder:text-[var(--theme-text-muted)]/50 focus:outline-none focus:ring-0" placeholder="••••••••" />
+                <button type="button" (click)="showConfirmPassword.set(!showConfirmPassword())" class="absolute inset-y-0 right-0 pr-3 flex items-center text-[var(--theme-text-muted)] hover:text-[var(--theme-text-main)] cursor-pointer">
                   <span class="material-symbols-outlined">{{ showConfirmPassword() ? 'visibility' : 'visibility_off' }}</span>
                 </button>
               </div>
               @if (confirmFieldError) {
-                <p class="mt-1 text-xs text-error font-medium">{{ confirmFieldError }}</p>
+                <p class="mt-1 text-xs text-red-600 font-medium">{{ confirmFieldError }}</p>
               } @else if (passwordsMismatch()) {
-                <p class="mt-1 text-xs text-error font-medium">Passwords do not match</p>
+                <p class="mt-1 text-xs text-red-600 font-medium">Passwords do not match</p>
               } @else if (form.get('confirmPassword')?.value && !passwordsMismatch() && !isFieldInvalid('confirmPassword')) {
-                <p class="mt-1 text-xs text-primary font-medium">Passwords match</p>
+                <p class="mt-1 text-xs text-[var(--theme-cta-bg)] font-medium">Passwords match</p>
               }
             </div>
           </div>
         </div>
 
-        <button type="submit" [disabled]="loading()" class="w-full py-4 px-6 rounded-xl bg-surface neo-raised text-primary font-headline font-semibold text-lg flex items-center justify-center gap-2 transition-all active:neo-inset disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer">
+        <button type="submit" [disabled]="loading()" class="store-btn-primary w-full py-4 px-6 text-lg font-semibold flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer">
           @if (loading()) { Creating account... }
           @else {
             Create Account
@@ -168,9 +168,9 @@
           }
         </button>
       </form>
-      <div class="mt-8 text-center text-sm text-on-surface-variant font-medium">
+      <div class="mt-8 text-center text-sm text-[var(--theme-text-muted)] font-medium">
         Already have an account?
-        <a routerLink="/login" class="text-primary font-semibold hover:underline inline-flex items-center gap-1">Sign In</a>
+        <a routerLink="/login" class="text-[var(--theme-cta-bg)] font-semibold hover:opacity-70 inline-flex items-center gap-1">Sign In</a>
       </div>
     </div>
   </div>

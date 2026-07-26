@@ -16,7 +16,7 @@ export class Toast {
       case 'error':
         return 'bg-red-600';
       case 'info':
-        return 'bg-indigo-600';
+        return 'bg-[var(--theme-cta-bg)]';
       default:
         return 'bg-gray-800';
     }

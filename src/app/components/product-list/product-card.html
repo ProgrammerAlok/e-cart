@@ -1,37 +1,37 @@
-<div class="bg-surface neo-raised rounded-2xl overflow-hidden flex flex-col h-full">
-  <div class="h-48 bg-surface neo-inset flex items-center justify-center overflow-hidden">
+<div class="store-card flex flex-col overflow-hidden h-full">
+  <div class="h-48 bg-[var(--theme-bg-surface)] flex items-center justify-center overflow-hidden">
     @if (product().imageUrl) {
       <img [src]="product().imageUrl" [alt]="product().productName" class="w-full h-full object-cover" />
     } @else {
-      <span class="material-symbols-outlined text-4xl text-on-surface-variant">image</span>
+      <span class="material-symbols-outlined text-4xl text-[var(--theme-text-muted)]">image</span>
     }
   </div>
 
   <div class="p-4 flex flex-col flex-1">
     <div class="flex-1">
       <div class="flex items-start justify-between mb-2">
-        <h3 class="text-lg font-semibold text-on-surface leading-tight">{{ product().productName }}</h3>
+        <h3 class="text-lg font-semibold text-[var(--theme-text-main)] leading-tight">{{ product().productName }}</h3>
         @if (product().productStatus === 'INACTIVE') {
-          <span class="ml-2 inline-flex items-center gap-1 px-2.5 py-1 neo-inset rounded-lg text-xs font-semibold text-on-surface-variant bg-surface">
-            <span class="w-1.5 h-1.5 rounded-full bg-on-surface-variant"></span>
+          <span class="ml-2 store-badge flex items-center gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
             Inactive
           </span>
         }
       </div>
-      <p class="text-sm text-on-surface-variant mb-1">{{ product().categoryName }}</p>
-      <p class="text-sm text-on-surface-variant/70 line-clamp-2 mb-3">{{ product().description }}</p>
+      <p class="text-sm text-[var(--theme-text-muted)] mb-1">{{ product().categoryName }}</p>
+      <p class="text-sm text-[var(--theme-text-muted)]/70 line-clamp-2 mb-3">{{ product().description }}</p>
     </div>
 
     <div class="flex items-center justify-between pt-2">
-      <span class="text-xl font-bold text-primary">${{ product().price.toFixed(2) }}</span>
+      <span class="text-xl font-bold text-[var(--theme-cta-bg)]">${{ product().price.toFixed(2) }}</span>
 
       @if (isAdmin()) {
         <div class="flex gap-2">
-          <button (click)="edit.emit(product())" title="Edit" class="neo-button w-9 h-9 rounded-xl text-on-surface-variant bg-surface flex items-center justify-center transition-all cursor-pointer">
+          <button (click)="edit.emit(product())" title="Edit" class="store-btn-secondary w-9 h-9 flex items-center justify-center cursor-pointer">
             <svg lucideEdit3 [size]="16" />
           </button>
-          <button (click)="toggleActive.emit(product().productId)" [title]="product().productStatus === 'ACTIVE' ? 'Deactivate' : 'Activate'" class="neo-button w-9 h-9 rounded-xl bg-surface flex items-center justify-center transition-all cursor-pointer"
-            [class.text-on-surface-variant]="product().productStatus === 'ACTIVE'"
+          <button (click)="toggleActive.emit(product().productId)" [title]="product().productStatus === 'ACTIVE' ? 'Deactivate' : 'Activate'" class="store-btn-secondary w-9 h-9 flex items-center justify-center cursor-pointer"
+            [class.text-[var(--theme-text-muted)]]="product().productStatus === 'ACTIVE'"
             [class.text-[#10b981]]="product().productStatus !== 'ACTIVE'">
             @if (product().productStatus === 'ACTIVE') {
               <svg lucideEyeOff [size]="16" />
@@ -39,14 +39,14 @@
               <svg lucideEye [size]="16" />
             }
           </button>
-          <button (click)="delete.emit(product().productId)" title="Delete" class="neo-button w-9 h-9 rounded-xl text-error bg-surface flex items-center justify-center transition-all cursor-pointer">
+          <button (click)="delete.emit(product().productId)" title="Delete" class="store-btn-secondary w-9 h-9 text-red-600 flex items-center justify-center cursor-pointer">
             <svg lucideTrash2 [size]="16" />
           </button>
         </div>
       } @else {
         <div class="flex items-center gap-2">
           @if (addedToCart()) {
-            <a routerLink="/cart" class="neo-button px-4 py-2.5 rounded-xl text-sm font-semibold bg-surface flex items-center gap-1.5 transition-all cursor-pointer" style="color: #10b981;">
+            <a routerLink="/cart" class="store-btn-secondary px-4 py-2.5 text-sm font-semibold flex items-center gap-1.5 cursor-pointer" style="color: #10b981;">
               <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">check_circle</span>
               View Cart
             </a>
@@ -54,7 +54,7 @@
             <button
               (click)="addToCart()"
               [disabled]="product().productStatus === 'INACTIVE'"
-              class="neo-button px-4 py-2.5 rounded-xl text-sm font-semibold text-primary bg-surface flex items-center gap-1.5 transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+              class="store-btn-primary px-4 py-2.5 text-sm font-semibold flex items-center gap-1.5 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
             >
               <span class="material-symbols-outlined text-sm">shopping_cart</span>
               Add to Cart

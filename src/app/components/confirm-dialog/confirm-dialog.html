@@ -3,23 +3,23 @@
     (click)="onBackdropClick($event)"
     class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm"
   >
-    <div class="bg-white rounded-lg shadow-xl w-full max-w-md mx-4 overflow-hidden">
+    <div class="store-card w-full max-w-md mx-4 overflow-hidden p-0">
       <div class="px-6 pt-6 pb-4">
-        <h3 class="text-lg font-semibold text-gray-900 mb-2">{{ title() }}</h3>
-        <p class="text-sm text-gray-600">{{ message() }}</p>
+        <h3 class="text-lg font-semibold text-[var(--theme-text-main)] mb-2">{{ title() }}</h3>
+        <p class="text-sm text-[var(--theme-text-muted)]">{{ message() }}</p>
       </div>
       <div class="px-6 pb-6 flex justify-end gap-3">
         <button
           (click)="onCancel()"
-          class="px-4 py-2 border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50 transition-colors text-sm font-medium cursor-pointer"
+          class="store-btn-secondary px-4 py-2 text-sm cursor-pointer"
         >
           {{ cancelText() }}
         </button>
         <button
           (click)="onConfirm()"
           [class]="dangerMode()
-            ? 'px-4 py-2 bg-red-600 text-white rounded-md hover:bg-red-700 transition-colors text-sm font-medium cursor-pointer'
-            : 'px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 transition-colors text-sm font-medium cursor-pointer'"
+            ? 'px-4 py-2 bg-red-600 text-white rounded-xl hover:bg-red-700 transition-colors text-sm font-medium cursor-pointer'
+            : 'store-btn-primary px-4 py-2 text-sm cursor-pointer'"
         >
           {{ confirmText() }}
         </button>

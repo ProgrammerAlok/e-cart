@@ -1,18 +1,18 @@
-<div class="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
+<div class="min-h-screen bg-[var(--theme-bg-base)] py-12 px-4 sm:px-6 lg:px-8">
   <div class="max-w-2xl mx-auto">
-    <h1 class="text-3xl font-bold text-gray-900 mb-2">Shipping Address</h1>
-    <p class="text-gray-500 mb-8">Provide your delivery address to continue to checkout.</p>
+    <h1 class="text-3xl store-heading font-semibold text-[var(--theme-text-main)] mb-2">Shipping Address</h1>
+    <p class="text-[var(--theme-text-muted)] mb-8">Provide your delivery address to continue to checkout.</p>
 
-    <form (ngSubmit)="onSubmit()" class="bg-white rounded-lg shadow-sm p-6 space-y-5">
+    <form (ngSubmit)="onSubmit()" class="store-card p-6 space-y-5">
       @if (error()) {
-        <div class="bg-red-50 border border-red-300 text-red-700 px-4 py-3 rounded-md text-sm">
+        <div class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-xl text-sm font-medium">
           {{ error() }}
         </div>
       }
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div class="sm:col-span-2">
-          <label for="fullName" class="block text-sm font-medium text-gray-700 mb-1">Full Name *</label>
+          <label for="fullName" class="block text-sm font-medium text-[var(--theme-text-muted)] mb-1">Full Name *</label>
           <input
             id="fullName"
             type="text"
@@ -20,26 +20,26 @@
             (ngModelChange)="fullName.set($event)"
             name="fullName"
             required
-            class="w-full px-3 py-2 border border-gray-300 rounded-md text-gray-900 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+            class="w-full bg-[var(--theme-bg-surface)] border border-[var(--theme-border)] rounded-xl px-3 py-2.5 text-[var(--theme-text-main)] focus:outline-none focus:ring-2 focus:ring-[var(--theme-cta-bg)]/30 sm:text-sm"
             placeholder="John Doe"
           />
         </div>
 
         <div class="sm:col-span-2">
-          <label for="phone" class="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
+          <label for="phone" class="block text-sm font-medium text-[var(--theme-text-muted)] mb-1">Phone Number</label>
           <input
             id="phone"
             type="tel"
             [ngModel]="phone()"
             (ngModelChange)="phone.set($event)"
             name="phone"
-            class="w-full px-3 py-2 border border-gray-300 rounded-md text-gray-900 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+            class="w-full bg-[var(--theme-bg-surface)] border border-[var(--theme-border)] rounded-xl px-3 py-2.5 text-[var(--theme-text-main)] focus:outline-none focus:ring-2 focus:ring-[var(--theme-cta-bg)]/30 sm:text-sm"
             placeholder="+1 (555) 000-0000"
           />
         </div>
 
         <div class="sm:col-span-2">
-          <label for="street" class="block text-sm font-medium text-gray-700 mb-1">Street Address *</label>
+          <label for="street" class="block text-sm font-medium text-[var(--theme-text-muted)] mb-1">Street Address *</label>
           <input
             id="street"
             type="text"
@@ -47,13 +47,13 @@
             (ngModelChange)="street.set($event)"
             name="street"
             required
-            class="w-full px-3 py-2 border border-gray-300 rounded-md text-gray-900 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+            class="w-full bg-[var(--theme-bg-surface)] border border-[var(--theme-border)] rounded-xl px-3 py-2.5 text-[var(--theme-text-main)] focus:outline-none focus:ring-2 focus:ring-[var(--theme-cta-bg)]/30 sm:text-sm"
             placeholder="123 Main Street, Apt 4B"
           />
         </div>
 
         <div>
-          <label for="city" class="block text-sm font-medium text-gray-700 mb-1">City *</label>
+          <label for="city" class="block text-sm font-medium text-[var(--theme-text-muted)] mb-1">City *</label>
           <input
             id="city"
             type="text"
@@ -61,13 +61,13 @@
             (ngModelChange)="city.set($event)"
             name="city"
             required
-            class="w-full px-3 py-2 border border-gray-300 rounded-md text-gray-900 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+            class="w-full bg-[var(--theme-bg-surface)] border border-[var(--theme-border)] rounded-xl px-3 py-2.5 text-[var(--theme-text-main)] focus:outline-none focus:ring-2 focus:ring-[var(--theme-cta-bg)]/30 sm:text-sm"
             placeholder="New York"
           />
         </div>
 
         <div>
-          <label for="state" class="block text-sm font-medium text-gray-700 mb-1">State *</label>
+          <label for="state" class="block text-sm font-medium text-[var(--theme-text-muted)] mb-1">State *</label>
           <input
             id="state"
             type="text"
@@ -75,13 +75,13 @@
             (ngModelChange)="state.set($event)"
             name="state"
             required
-            class="w-full px-3 py-2 border border-gray-300 rounded-md text-gray-900 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+            class="w-full bg-[var(--theme-bg-surface)] border border-[var(--theme-border)] rounded-xl px-3 py-2.5 text-[var(--theme-text-main)] focus:outline-none focus:ring-2 focus:ring-[var(--theme-cta-bg)]/30 sm:text-sm"
             placeholder="NY"
           />
         </div>
 
         <div>
-          <label for="zipCode" class="block text-sm font-medium text-gray-700 mb-1">ZIP Code *</label>
+          <label for="zipCode" class="block text-sm font-medium text-[var(--theme-text-muted)] mb-1">ZIP Code *</label>
           <input
             id="zipCode"
             type="text"
@@ -89,13 +89,13 @@
             (ngModelChange)="zipCode.set($event)"
             name="zipCode"
             required
-            class="w-full px-3 py-2 border border-gray-300 rounded-md text-gray-900 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+            class="w-full bg-[var(--theme-bg-surface)] border border-[var(--theme-border)] rounded-xl px-3 py-2.5 text-[var(--theme-text-main)] focus:outline-none focus:ring-2 focus:ring-[var(--theme-cta-bg)]/30 sm:text-sm"
             placeholder="10001"
           />
         </div>
 
         <div>
-          <label for="country" class="block text-sm font-medium text-gray-700 mb-1">Country *</label>
+          <label for="country" class="block text-sm font-medium text-[var(--theme-text-muted)] mb-1">Country *</label>
           <input
             id="country"
             type="text"
@@ -103,17 +103,17 @@
             (ngModelChange)="country.set($event)"
             name="country"
             required
-            class="w-full px-3 py-2 border border-gray-300 rounded-md text-gray-900 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+            class="w-full bg-[var(--theme-bg-surface)] border border-[var(--theme-border)] rounded-xl px-3 py-2.5 text-[var(--theme-text-main)] focus:outline-none focus:ring-2 focus:ring-[var(--theme-cta-bg)]/30 sm:text-sm"
             placeholder="United States"
           />
         </div>
       </div>
 
       <div class="flex gap-4 pt-2">
-        <a routerLink="/cart" class="flex-1 text-center bg-white border border-gray-300 text-gray-700 px-4 py-3 rounded-md hover:bg-gray-50 transition-colors font-medium">Back to Cart</a>
+        <a routerLink="/cart" class="store-btn-secondary flex-1 text-center">Back to Cart</a>
         <button
           type="submit"
-          class="flex-1 bg-indigo-600 text-white px-4 py-3 rounded-md hover:bg-indigo-700 transition-colors font-medium cursor-pointer"
+          class="store-btn-primary flex-1 cursor-pointer"
         >
           Save &amp; Continue to Checkout
         </button>

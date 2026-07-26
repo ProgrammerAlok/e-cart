@@ -1,18 +1,18 @@
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-  <h1 class="text-3xl font-headline font-semibold text-on-surface mb-8">Products</h1>
+  <h1 class="text-3xl store-heading font-semibold text-[var(--theme-text-main)] mb-8">Products</h1>
 
   @if (loading()) {
     <div class="flex justify-center items-center py-20">
-      <div class="w-12 h-12 rounded-full neo-inset flex items-center justify-center text-primary">
+      <div class="w-12 h-12 rounded-full bg-[var(--theme-bg-surface)] flex items-center justify-center text-[var(--theme-cta-bg)]">
         <span class="material-symbols-outlined animate-spin">sync</span>
       </div>
     </div>
   } @else if (error()) {
-    <div class="bg-error-container text-on-error-container px-4 py-3 neo-inset rounded-xl text-sm font-medium">{{ error() }}</div>
+    <div class="bg-red-50 text-red-700 px-4 py-3 rounded-xl text-sm font-medium border border-red-200">{{ error() }}</div>
   } @else if (products().length === 0) {
-    <div class="text-center py-20 bg-surface neo-raised rounded-2xl">
-      <span class="material-symbols-outlined text-4xl text-on-surface-variant mb-4">inventory_2</span>
-      <p class="text-on-surface-variant text-lg font-medium">No products available</p>
+    <div class="text-center py-20 store-card p-8">
+      <span class="material-symbols-outlined text-4xl text-[var(--theme-text-muted)] mb-4">inventory_2</span>
+      <p class="text-[var(--theme-text-muted)] text-lg font-medium">No products available</p>
     </div>
   } @else {
     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">

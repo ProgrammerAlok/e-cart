@@ -1,66 +1,60 @@
 <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-  <h1 class="text-3xl font-headline font-semibold text-on-surface mb-8">My Orders</h1>
+  <h1 class="text-3xl store-heading font-semibold text-[var(--theme-text-main)] mb-8">My Orders</h1>
 
   @if (loading()) {
     <div class="flex justify-center items-center py-20">
-      <div class="w-12 h-12 rounded-full neo-inset flex items-center justify-center text-primary">
+      <div class="w-12 h-12 rounded-full bg-[var(--theme-bg-surface)] flex items-center justify-center text-[var(--theme-cta-bg)] border border-[var(--theme-border)]">
         <span class="material-symbols-outlined animate-spin">sync</span>
       </div>
     </div>
   } @else if (error()) {
-    <div class="bg-error-container text-on-error-container px-4 py-3 neo-inset rounded-xl text-sm font-medium">{{ error() }}</div>
+    <div class="bg-red-50 text-red-700 px-4 py-3 rounded-xl text-sm font-medium border border-red-200">{{ error() }}</div>
   } @else if (orders().length === 0) {
-    <div class="text-center py-20 bg-surface neo-raised rounded-2xl">
-      <span class="material-symbols-outlined text-4xl text-on-surface-variant mb-4">receipt_long</span>
-      <p class="text-on-surface-variant text-lg font-medium">No orders yet</p>
+    <div class="text-center py-20 store-card p-8">
+      <span class="material-symbols-outlined text-4xl text-[var(--theme-text-muted)] mb-4">receipt_long</span>
+      <p class="text-[var(--theme-text-muted)] text-lg font-medium">No orders yet</p>
     </div>
   } @else {
     <div class="space-y-6">
       @for (order of orders(); track order.orderId) {
-        <div class="bg-surface neo-raised rounded-2xl p-6">
+        <div class="store-card p-6">
           <div class="flex items-center justify-between mb-4">
             <div>
-              <h3 class="text-lg font-semibold text-primary">Order #{{ order.orderId.substring(0, 8) }}</h3>
-              <p class="text-sm text-on-surface-variant mt-1 flex items-center gap-1">
+              <h3 class="text-lg font-semibold text-[var(--theme-text-main)]">Order #{{ order.orderId.substring(0, 8) }}</h3>
+              <p class="text-sm text-[var(--theme-text-muted)] mt-1 flex items-center gap-1">
                 <span class="material-symbols-outlined text-xs">calendar_today</span>
                 {{ formatDate(order.orderDate) }}
               </p>
             </div>
             <div class="text-right">
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 neo-inset rounded-lg text-xs font-semibold bg-surface"
-                [class.text-primary]="order.orderStatus === 'CONFIRMED'"
-                [class.text-tertiary]="order.orderStatus === 'IN_TRANSIT'"
-                [class.text-[#10b981]]="order.orderStatus === 'DELIVERED'"
-                [class.text-error]="order.orderStatus === 'CANCELLED'">
-                <span class="w-1.5 h-1.5 rounded-full"
-                  [class.bg-primary]="order.orderStatus === 'CONFIRMED'"
-                  [class.bg-tertiary]="order.orderStatus === 'IN_TRANSIT'"
-                  [class.bg-[#10b981]]="order.orderStatus === 'DELIVERED'"
-                  [class.bg-error]="order.orderStatus === 'CANCELLED'"></span>
+              <span class="inline-flex items-center gap-1.5 store-badge"
+                [style.--theme-badge-bg]="order.orderStatus === 'DELIVERED' ? '#059669' : (order.orderStatus === 'CANCELLED' ? '#DC2626' : (order.orderStatus === 'IN_TRANSIT' ? '#7C3AED' : 'var(--theme-badge-bg)'))"
+                [style.--theme-badge-text]="order.orderStatus === 'DELIVERED' ? '#FFFFFF' : (order.orderStatus === 'CANCELLED' ? '#FFFFFF' : (order.orderStatus === 'IN_TRANSIT' ? '#FFFFFF' : 'var(--theme-badge-text)'))">
+                <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
                 {{ order.orderStatus.replace('_', ' ') }}
               </span>
-              <p class="text-xl font-bold text-on-surface mt-2">${{ order.totalAmount.toFixed(2) }}</p>
+              <p class="text-xl font-bold text-[var(--theme-text-main)] mt-2">${{ order.totalAmount.toFixed(2) }}</p>
             </div>
           </div>
 
           <div class="space-y-2 mb-4">
             @for (item of order.items; track item.productId) {
-              <div class="neo-inset rounded-xl p-3 bg-surface flex justify-between items-center">
-                <span class="text-sm text-on-surface font-medium">{{ item.productName }} &times; {{ item.quantity }}</span>
-                <span class="text-sm text-on-surface font-semibold">${{ item.subTotal.toFixed(2) }}</span>
+              <div class="border border-[var(--theme-border)] rounded-xl p-3 bg-[var(--theme-bg-surface)] flex justify-between items-center">
+                <span class="text-sm text-[var(--theme-text-main)] font-medium">{{ item.productName }} &times; {{ item.quantity }}</span>
+                <span class="text-sm text-[var(--theme-text-main)] font-semibold">${{ item.subTotal.toFixed(2) }}</span>
               </div>
             }
           </div>
 
           @if (order.shippingAddress) {
             <div class="mb-4">
-              <p class="text-xs text-on-surface-variant uppercase tracking-wider font-semibold mb-1">Shipping Address</p>
-              <p class="text-sm text-on-surface-variant">{{ order.shippingAddress }}</p>
+              <p class="text-xs text-[var(--theme-text-muted)] uppercase tracking-wider font-semibold mb-1">Shipping Address</p>
+              <p class="text-sm text-[var(--theme-text-muted)]">{{ order.shippingAddress }}</p>
             </div>
           }
 
           @if (order.arrivingDate) {
-            <div class="text-sm text-on-surface-variant font-medium mb-3 flex items-center gap-1">
+            <div class="text-sm text-[var(--theme-text-muted)] font-medium mb-3 flex items-center gap-1">
               <span class="material-symbols-outlined text-xs">schedule</span>
               @if (order.orderStatus === 'DELIVERED') {
                 Delivered on {{ formatDate(order.arrivingDate) }}
@@ -73,19 +67,19 @@
           }
 
           @if (order.orderStatus === 'CANCELLED') {
-            <div class="neo-inset rounded-xl p-3 bg-surface mb-3">
-              <p class="text-sm text-error font-semibold">This order has been cancelled</p>
+            <div class="border border-red-200 rounded-xl p-3 bg-red-50 mb-3">
+              <p class="text-sm text-red-700 font-semibold">This order has been cancelled</p>
               @if (order.cancellationReason) {
-                <p class="text-xs text-on-surface-variant mt-1">Reason: {{ order.cancellationReason }}</p>
+                <p class="text-xs text-red-600 mt-1">Reason: {{ order.cancellationReason }}</p>
               }
               @if (order.cancelledDate) {
-                <p class="text-xs text-on-surface-variant mt-1">Cancelled on {{ formatDate(order.cancelledDate) }}</p>
+                <p class="text-xs text-red-600 mt-1">Cancelled on {{ formatDate(order.cancelledDate) }}</p>
               }
             </div>
           }
 
           <div class="flex justify-end pt-2">
-            <button (click)="downloadInvoice(order)" class="neo-button px-5 py-2.5 rounded-xl text-xs font-semibold text-primary bg-surface flex items-center gap-2 transition-all cursor-pointer">
+            <button (click)="downloadInvoice(order)" class="store-btn-secondary px-5 py-2.5 text-xs font-semibold flex items-center gap-2 cursor-pointer">
               <span class="material-symbols-outlined text-sm">download</span>
               Download Invoice
             </button>
