@@ -65,6 +65,16 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./components/admin/category-management/category-management').then((m) => m.CategoryManagement),
       },
+      {
+        path: 'orders',
+        loadComponent: () =>
+          import('./components/admin/order-management/order-management').then((m) => m.OrderManagement),
+      },
+      {
+        path: 'orders/:id',
+        loadComponent: () =>
+          import('./components/admin/order-detail/order-detail').then((m) => m.OrderDetail),
+      },
     ],
   },
   { path: '**', redirectTo: '/products' },
