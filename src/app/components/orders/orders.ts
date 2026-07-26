@@ -1,6 +1,6 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { OrderService } from '../../services/order.service';
-import { Order } from '../../models/order.model';
+import { AdminOrder } from '../../models/order.model';
 
 @Component({
   selector: 'app-orders',
@@ -10,12 +10,12 @@ import { Order } from '../../models/order.model';
 export class Orders implements OnInit {
   private orderService = inject(OrderService);
 
-  orders = signal<Order[]>([]);
+  orders = signal<AdminOrder[]>([]);
   loading = signal(true);
   error = signal('');
 
   ngOnInit(): void {
-    this.orderService.getMyOrders().subscribe({
+    this.orderService.getCustomerOrders().subscribe({
       next: (data) => {
         this.orders.set(data);
         this.loading.set(false);
@@ -29,16 +29,26 @@ export class Orders implements OnInit {
 
   getStatusColor(status: string): string {
     switch (status) {
-      case 'PENDING': return 'bg-yellow-100 text-yellow-800';
       case 'CONFIRMED': return 'bg-blue-100 text-blue-800';
-      case 'SHIPPED': return 'bg-purple-100 text-purple-800';
+      case 'IN_TRANSIT': return 'bg-purple-100 text-purple-800';
       case 'DELIVERED': return 'bg-green-100 text-green-800';
       case 'CANCELLED': return 'bg-red-100 text-red-800';
       default: return 'bg-gray-100 text-gray-800';
     }
   }
 
-  downloadInvoice(order: Order): void {
+  formatDate(date: string): string {
+    if (!date) return '—';
+    return new Date(date).toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+    });
+  }
+
+  downloadInvoice(order: AdminOrder): void {
     const items = order.items
       .map(
         (item) => `
@@ -46,7 +56,7 @@ export class Orders implements OnInit {
           <td style="padding:10px;border-bottom:1px solid #e5e7eb">${item.productName}</td>
           <td style="padding:10px;border-bottom:1px solid #e5e7eb;text-align:center">${item.quantity}</td>
           <td style="padding:10px;border-bottom:1px solid #e5e7eb;text-align:right">$${item.price.toFixed(2)}</td>
-          <td style="padding:10px;border-bottom:1px solid #e5e7eb;text-align:right;font-weight:600">$${(item.price * item.quantity).toFixed(2)}</td>
+          <td style="padding:10px;border-bottom:1px solid #e5e7eb;text-align:right;font-weight:600">$${item.subTotal.toFixed(2)}</td>
         </tr>`
       )
       .join('');
@@ -55,7 +65,7 @@ export class Orders implements OnInit {
       <!DOCTYPE html>
       <html>
       <head>
-        <title>Invoice #${order.id}</title>
+        <title>Invoice #${order.orderId.substring(0, 8)}</title>
         <style>
           body { font-family: 'Segoe UI', Arial, sans-serif; margin: 40px; color: #1f2937; }
           .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 32px; padding-bottom: 20px; border-bottom: 2px solid #4f46e5; }
@@ -83,9 +93,9 @@ export class Orders implements OnInit {
             <div class="invoice-title">INVOICE</div>
           </div>
           <div class="info">
-            <p><strong>Order #${order.id}</strong></p>
-            <p>Date: ${new Date(order.createdAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
-            <p>Status: <span class="status" style="background:#dbeafe;color:#1e40af">${order.status}</span></p>
+            <p><strong>Order #${order.orderId.substring(0, 8)}</strong></p>
+            <p>Date: ${new Date(order.orderDate).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+            <p>Status: <span class="status" style="background:#dbeafe;color:#1e40af">${order.orderStatus.replace('_', ' ')}</span></p>
           </div>
         </div>
 
@@ -108,6 +118,11 @@ export class Orders implements OnInit {
               </tr>
             </tbody>
           </table>
+        </div>
+
+        <div class="section">
+          <h3>Shipping Address</h3>
+          <p>${order.shippingAddress}</p>
         </div>
 
         <div class="footer">

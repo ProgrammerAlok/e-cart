@@ -2,7 +2,7 @@ import { Injectable, signal, computed } from '@angular/core';
 import { Router } from '@angular/router';
 import { Observable, of, delay, throwError } from 'rxjs';
 import { tap } from 'rxjs/operators';
-import { AuthRequest, AuthResponse, RegisterRequest, User } from '../models/user.model';
+import { AuthRequest, AuthResponse, RegisterRequest, User, CustomerProfile } from '../models/user.model';
 import { DUMMY_USERS } from '../data/dummy-data';
 
 @Injectable({ providedIn: 'root' })
@@ -22,6 +22,22 @@ export class AuthService {
 
   // TODO: Remove when real API is connected
   private users = [...DUMMY_USERS];
+
+  // TODO: Replace with real API calls when backend is ready
+  private customerProfile: CustomerProfile = {
+    id: '3fa85f64-5717-4562-b3fc-2c963f66afa6',
+    name: 'John Customer',
+    country: 'USA',
+    state: 'California',
+    city: 'San Francisco',
+    address1: '123 Market Street',
+    address2: 'Apt 4B',
+    zipCode: '94105',
+    phoneNumber: '+1-415-555-0123',
+    email: 'customer@example.com',
+    createdAt: '2026-07-26T07:35:40.733Z',
+    updatedAt: '2026-07-26T07:35:40.733Z',
+  };
 
   constructor(private router: Router) {}
 
@@ -110,6 +126,17 @@ export class AuthService {
     localStorage.setItem('user', JSON.stringify(updated));
 
     return of(updated).pipe(delay(400));
+  }
+
+  // TODO: Replace with this.http.get<CustomerProfile>(`${this.apiUrl}/profile`) when backend is ready
+  getCustomerProfile(): Observable<CustomerProfile> {
+    return of({ ...this.customerProfile }).pipe(delay(400));
+  }
+
+  // TODO: Replace with this.http.put<CustomerProfile>(`${this.apiUrl}/profile`, data) when backend is ready
+  updateCustomerProfile(data: CustomerProfile): Observable<CustomerProfile> {
+    this.customerProfile = { ...data, updatedAt: new Date().toISOString() };
+    return of({ ...this.customerProfile }).pipe(delay(400));
   }
 
   logout(): void {

@@ -304,6 +304,12 @@ export class OrderService {
     return of(response).pipe(delay(400));
   }
 
+  // TODO: Replace with this.http.get<AdminOrder[]>(`${this.apiUrl}/my`) when backend is ready
+  getCustomerOrders(): Observable<AdminOrder[]> {
+    const customerOrders = this.adminOrders.filter((o) => o.customerId === 'cust-001');
+    return of(customerOrders).pipe(delay(400));
+  }
+
   // TODO: Replace with this.http.get<AdminOrder>(`${this.apiUrl}/admin/${id}`) when backend is ready
   getAdminOrderById(id: string): Observable<AdminOrder> {
     const order = this.adminOrders.find((o) => o.orderId === id);

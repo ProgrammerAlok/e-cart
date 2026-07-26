@@ -1,26 +1,61 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, inject, OnInit, signal, computed } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { ProductService } from '../../../services/product.service';
-import { Product } from '../../../models/product.model';
-import { ProductCard } from '../../product-list/product-card';
+import { Product, ProductStatus } from '../../../models/product.model';
 import { ProductForm } from '../product-form/product-form';
 import { ConfirmDialog } from '../../confirm-dialog/confirm-dialog';
 
 @Component({
   selector: 'app-admin-dashboard',
-  imports: [ProductCard, ProductForm, ConfirmDialog],
+  imports: [FormsModule, ProductForm, ConfirmDialog],
   templateUrl: './dashboard.html',
 })
 export class AdminDashboard implements OnInit {
   private productService = inject(ProductService);
 
-  products = signal<Product[]>([]);
+  allProducts = signal<Product[]>([]);
   loading = signal(true);
   error = signal('');
+  success = signal('');
   showForm = signal(false);
   editingProduct = signal<Product | null>(null);
 
   showDeleteConfirm = signal(false);
   pendingDeleteId = signal<string | null>(null);
+
+  searchText = signal('');
+  filterStatus = signal<ProductStatus | ''>('');
+  sortField = signal<'productName' | 'categoryName' | 'price' | 'quantityAvailable' | 'createdAt'>('createdAt');
+  sortDirection = signal<'asc' | 'desc'>('desc');
+
+  products = computed(() => {
+    let list = [...this.allProducts()];
+
+    if (this.searchText()) {
+      const term = this.searchText().toLowerCase();
+      list = list.filter(
+        (p) =>
+          p.productName.toLowerCase().includes(term) ||
+          p.categoryName.toLowerCase().includes(term) ||
+          p.description.toLowerCase().includes(term)
+      );
+    }
+
+    if (this.filterStatus()) {
+      list = list.filter((p) => p.productStatus === this.filterStatus());
+    }
+
+    const field = this.sortField();
+    const dir = this.sortDirection();
+    list.sort((a, b) => {
+      const aVal = a[field];
+      const bVal = b[field];
+      const cmp = String(aVal).localeCompare(String(bVal), undefined, { numeric: true });
+      return dir === 'desc' ? -cmp : cmp;
+    });
+
+    return list;
+  });
 
   ngOnInit(): void {
     this.loadProducts();
@@ -28,9 +63,10 @@ export class AdminDashboard implements OnInit {
 
   loadProducts(): void {
     this.loading.set(true);
+    this.error.set('');
     this.productService.getAll().subscribe({
       next: (data) => {
-        this.products.set(data);
+        this.allProducts.set(data);
         this.loading.set(false);
       },
       error: (err) => {
@@ -38,6 +74,15 @@ export class AdminDashboard implements OnInit {
         this.loading.set(false);
       },
     });
+  }
+
+  onSort(field: typeof this.sortField extends () => infer R ? R : never): void {
+    if (this.sortField() === field) {
+      this.sortDirection.set(this.sortDirection() === 'asc' ? 'desc' : 'asc');
+    } else {
+      this.sortField.set(field);
+      this.sortDirection.set('asc');
+    }
   }
 
   openAddForm(): void {
@@ -57,11 +102,13 @@ export class AdminDashboard implements OnInit {
 
   onFormSaved(): void {
     this.closeForm();
+    this.success.set(this.editingProduct() ? 'Product updated successfully' : 'Product created successfully');
     this.loadProducts();
+    setTimeout(() => this.success.set(''), 3000);
   }
 
-  onDelete(id: string): void {
-    this.pendingDeleteId.set(id);
+  onDelete(product: Product): void {
+    this.pendingDeleteId.set(product.productId);
     this.showDeleteConfirm.set(true);
   }
 
@@ -72,7 +119,9 @@ export class AdminDashboard implements OnInit {
     this.productService.delete(id).subscribe({
       next: () => {
         this.pendingDeleteId.set(null);
+        this.success.set('Product deleted successfully');
         this.loadProducts();
+        setTimeout(() => this.success.set(''), 3000);
       },
       error: (err) => {
         this.pendingDeleteId.set(null);
@@ -86,12 +135,24 @@ export class AdminDashboard implements OnInit {
     this.pendingDeleteId.set(null);
   }
 
-  onToggleActive(id: string): void {
-    this.productService.toggleActive(id).subscribe({
-      next: () => this.loadProducts(),
+  onToggleActive(product: Product): void {
+    this.productService.toggleActive(product.productId).subscribe({
+      next: () => {
+        this.success.set(`Product ${product.productStatus === 'ACTIVE' ? 'deactivated' : 'activated'} successfully`);
+        this.loadProducts();
+        setTimeout(() => this.success.set(''), 3000);
+      },
       error: (err) => {
         this.error.set(err.error?.message || 'Failed to update product');
       },
+    });
+  }
+
+  formatDate(date: string): string {
+    return new Date(date).toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric',
     });
   }
 }
