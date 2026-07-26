@@ -10,6 +10,9 @@ export const adminGuard: CanActivateFn = () => {
     return true;
   }
 
-  router.navigate(['/products']);
-  return false;
+  if (authService.isLoggedIn()) {
+    return router.createUrlTree(['/products']);
+  }
+
+  return router.createUrlTree(['/login']);
 };

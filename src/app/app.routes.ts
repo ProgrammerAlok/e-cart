@@ -1,20 +1,20 @@
 import { Routes } from '@angular/router';
-import { authGuard } from './guards/auth.guard';
 import { adminGuard } from './guards/admin.guard';
+import { customerGuard } from './guards/customer.guard';
 import { guestGuard } from './guards/guest.guard';
+import { homeRedirectGuard } from './guards/home-redirect.guard';
 
 export const routes: Routes = [
+  // { path: '', canActivate: [homeRedirectGuard] },
   { path: '', redirectTo: '/products', pathMatch: 'full' },
   {
     path: 'login',
-    loadComponent: () =>
-      import('./components/login/login').then((m) => m.Login),
+    loadComponent: () => import('./components/login/login').then((m) => m.Login),
     canActivate: [guestGuard],
   },
   {
     path: 'register',
-    loadComponent: () =>
-      import('./components/register/register').then((m) => m.Register),
+    loadComponent: () => import('./components/register/register').then((m) => m.Register),
     canActivate: [guestGuard],
   },
   {
@@ -24,51 +24,54 @@ export const routes: Routes = [
   },
   {
     path: 'cart',
-    loadComponent: () =>
-      import('./components/cart/cart').then((m) => m.Cart),
+    loadComponent: () => import('./components/cart/cart').then((m) => m.Cart),
+    canActivate: [customerGuard],
   },
   {
     path: 'address',
-    loadComponent: () =>
-      import('./components/address/address').then((m) => m.AddressForm),
-    canActivate: [authGuard],
+    loadComponent: () => import('./components/address/address').then((m) => m.AddressForm),
+    canActivate: [customerGuard],
   },
   {
     path: 'checkout',
-    loadComponent: () =>
-      import('./components/checkout/checkout').then((m) => m.Checkout),
-    canActivate: [authGuard],
+    loadComponent: () => import('./components/checkout/checkout').then((m) => m.Checkout),
+    canActivate: [customerGuard],
   },
   {
     path: 'orders',
-    loadComponent: () =>
-      import('./components/orders/orders').then((m) => m.Orders),
-    canActivate: [authGuard],
+    loadComponent: () => import('./components/orders/orders').then((m) => m.Orders),
+    canActivate: [customerGuard],
   },
   {
     path: 'profile',
-    loadComponent: () =>
-      import('./components/profile/profile').then((m) => m.Profile),
-    canActivate: [authGuard],
+    loadComponent: () => import('./components/profile/profile').then((m) => m.Profile),
+    canActivate: [customerGuard],
   },
   {
     path: 'admin',
-    canActivate: [authGuard, adminGuard],
+    canActivate: [adminGuard],
+    loadComponent: () =>
+      import('./components/admin/admin-layout/admin-layout').then((m) => m.AdminLayout),
     children: [
+      { path: '', redirectTo: 'products', pathMatch: 'full' },
       {
-        path: '',
+        path: 'products',
         loadComponent: () =>
           import('./components/admin/dashboard/dashboard').then((m) => m.AdminDashboard),
       },
       {
         path: 'categories',
         loadComponent: () =>
-          import('./components/admin/category-management/category-management').then((m) => m.CategoryManagement),
+          import('./components/admin/category-management/category-management').then(
+            (m) => m.CategoryManagement,
+          ),
       },
       {
         path: 'orders',
         loadComponent: () =>
-          import('./components/admin/order-management/order-management').then((m) => m.OrderManagement),
+          import('./components/admin/order-management/order-management').then(
+            (m) => m.OrderManagement,
+          ),
       },
       {
         path: 'orders/:id',

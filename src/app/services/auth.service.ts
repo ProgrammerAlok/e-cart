@@ -131,7 +131,7 @@ export class AuthService {
     this.currentUser.set(res.user);
 
     if (res.user.role === 'ADMIN') {
-      this.router.navigate(['/admin']);
+      this.router.navigate(['/admin/products']);
     } else {
       this.router.navigate(['/products']);
     }
