@@ -2,10 +2,8 @@ import { Routes } from '@angular/router';
 import { adminGuard } from './guards/admin.guard';
 import { customerGuard } from './guards/customer.guard';
 import { guestGuard } from './guards/guest.guard';
-import { homeRedirectGuard } from './guards/home-redirect.guard';
 
 export const routes: Routes = [
-  // { path: '', canActivate: [homeRedirectGuard] },
   { path: '', redirectTo: '/products', pathMatch: 'full' },
   {
     path: 'login',
