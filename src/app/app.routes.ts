@@ -78,6 +78,25 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./components/admin/order-detail/order-detail').then((m) => m.OrderDetail),
       },
+      {
+        path: 'bulk-upload',
+        loadComponent: () =>
+          import('./components/admin/bulk-upload/bulk-upload').then((m) => m.BulkUpload),
+      },
+      {
+        path: 'customers',
+        loadComponent: () =>
+          import('./components/admin/customer-management/customer-management').then(
+            (m) => m.CustomerManagement,
+          ),
+      },
+      {
+        path: 'customers/:id',
+        loadComponent: () =>
+          import('./components/admin/customer-detail/customer-detail').then(
+            (m) => m.CustomerDetail,
+          ),
+      },
     ],
   },
   { path: '**', redirectTo: '/products' },

@@ -77,4 +77,19 @@ export class ProductService {
     this.products = this.products.map((p) => (p.productId === id ? updated : p));
     return of(updated).pipe(delay(300));
   }
+
+  // TODO: Replace with this.http.post<Product[]>(`${this.apiUrl}/bulk`, requests) when backend is ready
+  bulkCreate(requests: CreateProductRequest[]): Observable<Product[]> {
+    const now = new Date().toISOString();
+    const newProducts: Product[] = requests.map((request) => ({
+      ...request,
+      productId: crypto.randomUUID(),
+      categoryName: '',
+      isDeleted: false,
+      createdAt: now,
+      updatedAt: now,
+    }));
+    this.products = [...this.products, ...newProducts];
+    return of(newProducts).pipe(delay(600));
+  }
 }
