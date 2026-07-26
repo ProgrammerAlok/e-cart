@@ -1,6 +1,6 @@
 import { Component, inject, input, output, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { LucideEdit3, LucideTrash2, LucideEyeOff, LucideEye, LucideCheck, LucideShoppingCart } from '@lucide/angular';
+import { LucideEdit3, LucideTrash2, LucideEyeOff, LucideEye } from '@lucide/angular';
 import { Product } from '../../models/product.model';
 import { CartService } from '../../services/cart.service';
 import { ToastService } from '../../services/toast.service';
@@ -8,7 +8,7 @@ import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-product-card',
-  imports: [RouterLink, LucideEdit3, LucideTrash2, LucideEyeOff, LucideEye, LucideCheck, LucideShoppingCart],
+  imports: [RouterLink, LucideEdit3, LucideTrash2, LucideEyeOff, LucideEye],
   templateUrl: './product-card.html',
 })
 export class ProductCard {

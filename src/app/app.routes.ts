@@ -77,6 +77,13 @@ export const routes: Routes = [
           import('./components/admin/order-detail/order-detail').then((m) => m.OrderDetail),
       },
       {
+        path: 'feedback',
+        loadComponent: () =>
+          import('./components/admin/feedback-management/feedback-management').then(
+            (m) => m.FeedbackManagement,
+          ),
+      },
+      {
         path: 'bulk-upload',
         loadComponent: () =>
           import('./components/admin/bulk-upload/bulk-upload').then((m) => m.BulkUpload),

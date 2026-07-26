@@ -1,18 +1,186 @@
-/* You can add global styles to this file, and also import other style files */
-
 @import 'tailwindcss';
+@import '@angular/material/prebuilt-themes/indigo-pink.css';
 
-@keyframes slide-up {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-surface: #e8eaf0;
+  --color-surface-dim: #d4d6dc;
+  --color-surface-bright: #edeef4;
+  --color-surface-container: #e2e4ea;
+  --color-surface-container-low: #e5e7ed;
+  --color-surface-container-high: #dcdee4;
+  --color-surface-container-highest: #d6d8de;
+  --color-surface-container-lowest: #f0f2f8;
+  --color-surface-variant: #dcdee4;
+  --color-on-surface: #2e3040;
+  --color-on-surface-variant: #585a68;
+  --color-primary: #6366f1;
+  --color-primary-container: #818cf8;
+  --color-on-primary: #ffffff;
+  --color-on-primary-container: #e0e2ff;
+  --color-tertiary: #7c3aed;
+  --color-tertiary-container: #a78bfa;
+  --color-error: #dc2626;
+  --color-error-container: #fee2e2;
+  --color-on-error: #ffffff;
+  --color-on-error-container: #991b1b;
+  --color-outline: #8a8c9a;
+  --color-outline-variant: #d0d2dc;
+  --color-off-white: #f8f6f0;
+  --color-background: #e8eaf0;
+  --color-inverse-surface: #2e3040;
+  --color-inverse-primary: #a5b4fc;
+  --color-secondary: #6c6e7e;
+  --color-secondary-container: #d8dae6;
+  --font-family-headline: 'Plus Jakarta Sans', sans-serif;
+  --font-family-display: 'Plus Jakarta Sans', sans-serif;
+  --font-family-body: 'Plus Jakarta Sans', sans-serif;
+  --font-family-label: 'Plus Jakarta Sans', sans-serif;
+  --radius-xl: 1.5rem;
+  --radius-2xl: 2rem;
 }
 
-.animate-slide-up {
-  animation: slide-up 0.25s ease-out;
+.dark {
+  --color-surface: #1a1a2e;
+  --color-surface-dim: #141428;
+  --color-surface-bright: #202038;
+  --color-surface-container: #1c1c30;
+  --color-surface-container-low: #1e1e32;
+  --color-surface-container-high: #18182c;
+  --color-surface-container-highest: #16162a;
+  --color-surface-container-lowest: #22223a;
+  --color-surface-variant: #26263e;
+  --color-on-surface: #e2e2f0;
+  --color-on-surface-variant: #a8a8c8;
+  --color-background: #1a1a2e;
+}
+
+body {
+  background-color: #e8eaf0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.dark body {
+  background-color: #1a1a2e;
+}
+
+.neo-raised {
+  box-shadow: 6px 6px 12px rgba(0, 0, 0, 0.08), -6px -6px 12px rgba(255, 255, 255, 0.6);
+}
+
+.dark .neo-raised {
+  box-shadow: 6px 6px 12px rgba(0, 0, 0, 0.5), -4px -4px 10px rgba(255, 255, 255, 0.035);
+}
+
+.neo-inset {
+  box-shadow: inset 4px 4px 8px rgba(0, 0, 0, 0.06), inset -4px -4px 8px rgba(255, 255, 255, 0.5);
+}
+
+.dark .neo-inset {
+  box-shadow: inset 4px 4px 8px rgba(0, 0, 0, 0.5), inset -4px -4px 8px rgba(255, 255, 255, 0.035);
+}
+
+.neo-button {
+  box-shadow: 6px 6px 12px rgba(0, 0, 0, 0.08), -6px -6px 12px rgba(255, 255, 255, 0.6);
+  transition: all 0.2s ease;
+}
+
+.dark .neo-button {
+  box-shadow: 6px 6px 12px rgba(0, 0, 0, 0.5), -4px -4px 10px rgba(255, 255, 255, 0.035);
+}
+
+.neo-button:active {
+  box-shadow: inset 4px 4px 8px rgba(0, 0, 0, 0.06), inset -4px -4px 8px rgba(255, 255, 255, 0.5);
+}
+
+.dark .neo-button:active {
+  box-shadow: inset 4px 4px 8px rgba(0, 0, 0, 0.5), inset -4px -4px 8px rgba(255, 255, 255, 0.035);
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  box-shadow: inset 4px 4px 8px rgba(0, 0, 0, 0.06), inset -4px -4px 8px rgba(255, 255, 255, 0.5);
+}
+
+.dark input:focus,
+.dark textarea:focus {
+  box-shadow: inset 4px 4px 8px rgba(0, 0, 0, 0.5), inset -4px -4px 8px rgba(255, 255, 255, 0.035);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #e8eaf0;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #1a1a2e;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d0d2dc;
+  border-radius: 4px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #3a3a52;
+}
+
+.dark .bg-gray-50,
+.dark .bg-gray-100 {
+  background-color: var(--color-surface-container);
+}
+.dark .bg-white,
+.dark .bg-white\\\/50 {
+  background-color: var(--color-surface);
+}
+.dark .text-gray-500,
+.dark .text-gray-600,
+.dark .text-gray-700 {
+  color: var(--color-on-surface-variant);
+}
+.dark .text-gray-800 {
+  color: var(--color-on-surface);
+}
+.dark .border-gray-200,
+.dark .border-gray-300 {
+  border-color: var(--color-outline);
+}
+.dark .text-gray-900 {
+  color: var(--color-on-surface);
+}
+.dark [class*="hover:bg-gray-50"]:hover,
+.dark [class*="hover:bg-gray-100"]:hover {
+  background-color: var(--color-surface-container-high) !important;
+}
+.admin-sidebar a:active {
+  box-shadow: inset 4px 4px 8px rgba(0, 0, 0, 0.06), inset -4px -4px 8px rgba(255, 255, 255, 0.5);
+}
+.dark .admin-sidebar a:active {
+  box-shadow: inset 4px 4px 8px rgba(0, 0, 0, 0.5), inset -4px -4px 8px rgba(255, 255, 255, 0.035);
+}
+
+.dark .mat-mdc-table {
+  background-color: var(--color-surface);
+}
+
+.dark .mdc-data-table__header-cell,
+.dark .mdc-data-table__cell {
+  border-bottom-color: var(--color-outline);
+}
+
+.dark .mat-mdc-header-row {
+  background-color: var(--color-surface-container);
+}
+
+.dark .mat-mdc-row:hover {
+  background-color: var(--color-surface-container-high);
+}
+
+.dark .mat-mdc-paginator {
+  background: var(--color-surface);
 }

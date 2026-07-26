@@ -1,191 +1,126 @@
-<div class="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
-  <div class="max-w-2xl mx-auto">
-    <h1 class="text-3xl font-bold text-gray-900 mb-2">My Profile</h1>
-    <p class="text-gray-500 mb-8">Manage your account settings.</p>
+<div class="min-h-screen bg-surface py-8 px-4 md:px-8">
+  <div class="w-full max-w-3xl mx-auto bg-surface rounded-[2rem] p-8 md:p-12 neo-raised">
+    <div class="mb-10 text-center">
+      <h1 class="text-3xl md:text-4xl font-headline font-semibold text-on-surface mb-2">Edit Profile</h1>
+      <p class="text-on-surface-variant font-medium">Update your personal information</p>
+    </div>
 
     @if (loading()) {
       <div class="flex justify-center items-center py-20">
-        <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600"></div>
+        <div class="w-12 h-12 rounded-full neo-inset flex items-center justify-center text-primary">
+          <span class="material-symbols-outlined animate-spin">sync</span>
+        </div>
       </div>
     } @else if (error() && !form()) {
-      <div class="bg-red-50 border border-red-300 text-red-700 px-4 py-3 rounded-md">{{ error() }}</div>
+      <div class="bg-error-container text-on-error-container px-4 py-3 neo-inset rounded-xl text-sm font-medium">{{ error() }}</div>
     } @else if (form(); as f) {
-      <div class="bg-white rounded-lg shadow-sm p-6">
-        <div class="flex items-center gap-4 mb-6 pb-6 border-b border-gray-200">
-          <div class="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center">
-            <span class="text-2xl font-bold text-indigo-600">{{ f.name.charAt(0).toUpperCase() }}</span>
+      <form (ngSubmit)="onSubmit()" class="space-y-8">
+        <div class="flex flex-col items-center justify-center mb-8">
+          <div class="relative w-32 h-32 rounded-full neo-raised flex items-center justify-center bg-surface mb-4 p-2">
+            <div class="w-full h-full rounded-full bg-surface neo-inset flex items-center justify-center">
+              <span class="text-4xl font-bold text-primary">{{ f.name.charAt(0).toUpperCase() }}</span>
+            </div>
+            <button type="button" class="absolute bottom-0 right-0 w-10 h-10 rounded-full bg-surface text-primary flex items-center justify-center neo-raised transition-all cursor-pointer">
+              <span class="material-symbols-outlined text-lg">photo_camera</span>
+            </button>
           </div>
-          <div>
-            <p class="text-lg font-semibold text-gray-900">{{ f.name }}</p>
-            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-100 text-indigo-800">CUSTOMER</span>
+          <span class="inline-flex items-center px-3 py-1 neo-inset rounded-full text-xs font-semibold text-primary">CUSTOMER</span>
+        </div>
+
+        @if (error()) {
+          <div class="bg-error-container text-on-error-container px-4 py-3 neo-inset rounded-xl text-sm font-medium">{{ error() }}</div>
+        }
+        @if (success()) {
+          <div class="bg-surface neo-inset rounded-xl px-4 py-3 flex items-center gap-2 text-primary text-sm font-medium">
+            <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+            {{ success() }}
+          </div>
+        }
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="flex flex-col gap-2">
+            <label class="text-sm font-medium text-on-surface-variant ml-2" for="name">Full Name</label>
+            <div class="relative">
+              <span class="absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant material-symbols-outlined">person</span>
+              <input id="name" type="text" [ngModel]="f.name" (ngModelChange)="updateField('name', $event)" name="name" required class="w-full bg-surface border-none rounded-xl py-4 pl-12 pr-4 text-on-surface placeholder:text-on-surface-variant/50 neo-inset transition-all" placeholder="Enter your name" />
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <label class="text-sm font-medium text-on-surface-variant ml-2" for="email">Email Address</label>
+            <div class="relative">
+              <span class="absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant material-symbols-outlined">mail</span>
+              <input id="email" type="email" [ngModel]="f.email" (ngModelChange)="updateField('email', $event)" name="email" required class="w-full bg-surface border-none rounded-xl py-4 pl-12 pr-4 text-on-surface placeholder:text-on-surface-variant/50 neo-inset transition-all" placeholder="you@example.com" />
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <label class="text-sm font-medium text-on-surface-variant ml-2" for="phone">Phone Number</label>
+            <div class="relative">
+              <span class="absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant material-symbols-outlined">call</span>
+              <input id="phone" type="tel" [ngModel]="f.phoneNumber" (ngModelChange)="updateField('phoneNumber', $event)" name="phoneNumber" required class="w-full bg-surface border-none rounded-xl py-4 pl-12 pr-4 text-on-surface placeholder:text-on-surface-variant/50 neo-inset transition-all" placeholder="+1-555-000-0000" />
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <label class="text-sm font-medium text-on-surface-variant ml-2">Region</label>
+            <div class="w-full bg-surface rounded-xl py-4 px-4 flex items-center justify-between text-on-surface-variant neo-raised opacity-80">
+              <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined">public</span>
+                <span>{{ f.city }}, {{ f.country }}</span>
+              </div>
+              <span class="material-symbols-outlined text-sm">lock</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-2 md:col-span-2">
+            <label class="text-sm font-medium text-on-surface-variant ml-2" for="address">Shipping Address</label>
+            <div class="relative">
+              <span class="absolute left-4 top-4 text-on-surface-variant material-symbols-outlined">location_on</span>
+              <textarea id="address" [ngModel]="f.address1" (ngModelChange)="updateField('address1', $event)" name="address1" class="w-full bg-surface border-none rounded-xl py-4 pl-12 pr-4 text-on-surface placeholder:text-on-surface-variant/50 neo-inset resize-none transition-all" placeholder="Enter your full address" rows="3"></textarea>
+            </div>
           </div>
         </div>
 
-        <form (ngSubmit)="onSubmit()" class="space-y-5">
-          @if (error()) {
-            <div class="bg-red-50 border border-red-300 text-red-700 px-4 py-3 rounded-md text-sm">
-              {{ error() }}
-            </div>
-          }
-          @if (success()) {
-            <div class="bg-green-50 border border-green-300 text-green-700 px-4 py-3 rounded-md text-sm">
-              {{ success() }}
-            </div>
-          }
-
+        <div class="border-t border-outline-variant/50 pt-8">
+          <h3 class="text-sm font-semibold text-on-surface-variant uppercase tracking-wider mb-4">Read-only Information</h3>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div>
-              <label class="block text-sm font-medium text-gray-700 mb-1">Full Name *</label>
-              <input
-                type="text"
-                [ngModel]="f.name"
-                (ngModelChange)="updateField('name', $event)"
-                name="name"
-                required
-                class="w-full px-3 py-2 border border-gray-300 rounded-md text-gray-900 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-                placeholder="Your name"
-              />
+              <label class="block text-sm font-medium text-on-surface-variant ml-2 mb-1">City</label>
+              <div class="px-4 py-3 neo-raised rounded-xl text-on-surface-variant text-sm bg-surface">{{ f.city }}</div>
             </div>
-
             <div>
-              <label class="block text-sm font-medium text-gray-700 mb-1">Email Address *</label>
-              <input
-                type="email"
-                [ngModel]="f.email"
-                (ngModelChange)="updateField('email', $event)"
-                name="email"
-                required
-                class="w-full px-3 py-2 border border-gray-300 rounded-md text-gray-900 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-                placeholder="you@example.com"
-              />
+              <label class="block text-sm font-medium text-on-surface-variant ml-2 mb-1">State</label>
+              <div class="px-4 py-3 neo-raised rounded-xl text-on-surface-variant text-sm bg-surface">{{ f.state }}</div>
             </div>
-
             <div>
-              <label class="block text-sm font-medium text-gray-700 mb-1">Phone Number *</label>
-              <input
-                type="tel"
-                [ngModel]="f.phoneNumber"
-                (ngModelChange)="updateField('phoneNumber', $event)"
-                name="phoneNumber"
-                required
-                class="w-full px-3 py-2 border border-gray-300 rounded-md text-gray-900 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-                placeholder="+1-555-000-0000"
-              />
+              <label class="block text-sm font-medium text-on-surface-variant ml-2 mb-1">Country</label>
+              <div class="px-4 py-3 neo-raised rounded-xl text-on-surface-variant text-sm bg-surface">{{ f.country }}</div>
             </div>
-
             <div>
-              <label class="block text-sm font-medium text-gray-700 mb-1">Address Line 1 *</label>
-              <input
-                type="text"
-                [ngModel]="f.address1"
-                (ngModelChange)="updateField('address1', $event)"
-                name="address1"
-                required
-                class="w-full px-3 py-2 border border-gray-300 rounded-md text-gray-900 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-                placeholder="Street address"
-              />
+              <label class="block text-sm font-medium text-on-surface-variant ml-2 mb-1">Zip Code</label>
+              <div class="px-4 py-3 neo-raised rounded-xl text-on-surface-variant text-sm bg-surface">{{ f.zipCode }}</div>
             </div>
-
             <div>
-              <label class="block text-sm font-medium text-gray-700 mb-1">Address Line 2</label>
-              <input
-                type="text"
-                [ngModel]="f.address2"
-                (ngModelChange)="updateField('address2', $event)"
-                name="address2"
-                class="w-full px-3 py-2 border border-gray-300 rounded-md text-gray-900 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-                placeholder="Apartment, suite, etc."
-              />
+              <label class="block text-sm font-medium text-on-surface-variant ml-2 mb-1">Created</label>
+              <div class="px-4 py-3 neo-raised rounded-xl text-on-surface-variant text-sm bg-surface">{{ formatDate(f.createdAt) }}</div>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-on-surface-variant ml-2 mb-1">Last Updated</label>
+              <div class="px-4 py-3 neo-raised rounded-xl text-on-surface-variant text-sm bg-surface">{{ formatDate(f.updatedAt) }}</div>
             </div>
           </div>
+        </div>
 
-          <div class="border-t border-gray-200 pt-5">
-            <h3 class="text-sm font-medium text-gray-500 uppercase tracking-wider mb-4">Read-only Information</h3>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-              <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">City</label>
-                <input
-                  type="text"
-                  [value]="f.city"
-                  disabled
-                  class="w-full px-3 py-2 border border-gray-200 rounded-md text-gray-500 bg-gray-50 sm:text-sm cursor-not-allowed"
-                />
-              </div>
-
-              <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">State</label>
-                <input
-                  type="text"
-                  [value]="f.state"
-                  disabled
-                  class="w-full px-3 py-2 border border-gray-200 rounded-md text-gray-500 bg-gray-50 sm:text-sm cursor-not-allowed"
-                />
-              </div>
-
-              <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">Country</label>
-                <input
-                  type="text"
-                  [value]="f.country"
-                  disabled
-                  class="w-full px-3 py-2 border border-gray-200 rounded-md text-gray-500 bg-gray-50 sm:text-sm cursor-not-allowed"
-                />
-              </div>
-
-              <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">Zip Code</label>
-                <input
-                  type="text"
-                  [value]="f.zipCode"
-                  disabled
-                  class="w-full px-3 py-2 border border-gray-200 rounded-md text-gray-500 bg-gray-50 sm:text-sm cursor-not-allowed"
-                />
-              </div>
-
-              <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">Created</label>
-                <input
-                  type="text"
-                  [value]="formatDate(f.createdAt)"
-                  disabled
-                  class="w-full px-3 py-2 border border-gray-200 rounded-md text-gray-500 bg-gray-50 sm:text-sm cursor-not-allowed"
-                />
-              </div>
-
-              <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">Last Updated</label>
-                <input
-                  type="text"
-                  [value]="formatDate(f.updatedAt)"
-                  disabled
-                  class="w-full px-3 py-2 border border-gray-200 rounded-md text-gray-500 bg-gray-50 sm:text-sm cursor-not-allowed"
-                />
-              </div>
-            </div>
-          </div>
-
-          <div class="pt-2 flex items-center gap-4">
-            <button
-              type="submit"
-              [disabled]="saving()"
-              class="bg-indigo-600 text-white px-6 py-2 rounded-md hover:bg-indigo-700 transition-colors font-medium disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
-            >
-              @if (saving()) {
-                Saving...
-              } @else {
-                Save Changes
-              }
-            </button>
-            <button
-              type="button"
-              (click)="form.set({ ...profile()! })"
-              class="text-gray-600 hover:text-gray-900 px-4 py-2 rounded-md border border-gray-300 hover:bg-gray-50 transition-colors font-medium cursor-pointer"
-            >
-              Reset
-            </button>
-          </div>
-        </form>
-      </div>
+        <div class="pt-6 flex flex-col sm:flex-row gap-4 justify-end items-center">
+          <button type="button" (click)="form.set({ ...profile()! })" class="w-full sm:w-auto px-8 py-4 rounded-xl text-on-surface font-medium bg-surface neo-raised transition-all cursor-pointer">Cancel</button>
+          <button type="submit" [disabled]="saving()" class="w-full sm:w-auto px-8 py-4 rounded-xl text-primary font-semibold bg-surface flex items-center justify-center gap-2 neo-raised transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer">
+            <span class="material-symbols-outlined text-lg">save</span>
+            @if (saving()) { Saving... }
+            @else { Update Profile }
+          </button>
+        </div>
+      </form>
     }
   </div>
 </div>

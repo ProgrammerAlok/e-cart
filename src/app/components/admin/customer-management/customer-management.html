@@ -26,15 +26,6 @@
         </div>
       </div>
       <div class="flex gap-3 items-center">
-        <select
-          [ngModel]="pageSize()"
-          (ngModelChange)="pageSize.set($event); onSearch()"
-          class="px-3 py-2 border border-gray-300 rounded-md text-gray-900 text-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 cursor-pointer"
-        >
-          <option [value]="5">5 per page</option>
-          <option [value]="10">10 per page</option>
-          <option [value]="20">20 per page</option>
-        </select>
         <button
           (click)="onSearch()"
           class="px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 transition-colors text-sm font-medium cursor-pointer"
@@ -57,134 +48,72 @@
   } @else {
     <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
       <div class="overflow-x-auto">
-        <table class="min-w-full divide-y divide-gray-200">
-          <thead class="bg-gray-50">
-            <tr>
-              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100 transition-colors" (click)="onSort('name')">
-                <div class="flex items-center gap-1">
-                  Name
-                  @if (sortField() === 'name') {
-                    <span class="text-indigo-600">{{ sortDirection() === 'asc' ? '&#9650;' : '&#9660;' }}</span>
-                  }
+        <table mat-table matSort (matSortChange)="onSortChange($event)" [matSortActive]="sortField()" [matSortDirection]="sortDirection()" [dataSource]="dataSource" class="min-w-full">
+          <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header="name" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider bg-gray-50">Name</th>
+            <td mat-cell *matCellDef="let customer" class="px-6 py-4 whitespace-nowrap">
+              <div class="flex items-center gap-3">
+                <div class="w-8 h-8 bg-indigo-100 rounded-full flex items-center justify-center flex-shrink-0">
+                  <span class="text-sm font-bold text-indigo-600">{{ customer.name.charAt(0).toUpperCase() }}</span>
                 </div>
-              </th>
-              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100 transition-colors" (click)="onSort('email')">
-                <div class="flex items-center gap-1">
-                  Email
-                  @if (sortField() === 'email') {
-                    <span class="text-indigo-600">{{ sortDirection() === 'asc' ? '&#9650;' : '&#9660;' }}</span>
-                  }
-                </div>
-              </th>
-              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100 transition-colors" (click)="onSort('phoneNumber')">
-                <div class="flex items-center gap-1">
-                  Phone
-                  @if (sortField() === 'phoneNumber') {
-                    <span class="text-indigo-600">{{ sortDirection() === 'asc' ? '&#9650;' : '&#9660;' }}</span>
-                  }
-                </div>
-              </th>
-              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100 transition-colors" (click)="onSort('city')">
-                <div class="flex items-center gap-1">
-                  City
-                  @if (sortField() === 'city') {
-                    <span class="text-indigo-600">{{ sortDirection() === 'asc' ? '&#9650;' : '&#9660;' }}</span>
-                  }
-                </div>
-              </th>
-              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100 transition-colors" (click)="onSort('createdAt')">
-                <div class="flex items-center gap-1">
-                  Joined
-                  @if (sortField() === 'createdAt') {
-                    <span class="text-indigo-600">{{ sortDirection() === 'asc' ? '&#9650;' : '&#9660;' }}</span>
-                  }
-                </div>
-              </th>
-              <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
-            </tr>
-          </thead>
-          <tbody class="bg-white divide-y divide-gray-200">
-            @for (customer of customers(); track customer.id) {
-              <tr class="hover:bg-gray-50 transition-colors">
-                <td class="px-6 py-4 whitespace-nowrap">
-                  <div class="flex items-center gap-3">
-                    <div class="w-8 h-8 bg-indigo-100 rounded-full flex items-center justify-center flex-shrink-0">
-                      <span class="text-sm font-bold text-indigo-600">{{ customer.name.charAt(0).toUpperCase() }}</span>
-                    </div>
-                    <span class="text-sm font-medium text-gray-900">{{ customer.name }}</span>
-                  </div>
-                </td>
-                <td class="px-6 py-4 whitespace-nowrap">
-                  <span class="text-sm text-gray-500">{{ customer.email }}</span>
-                </td>
-                <td class="px-6 py-4 whitespace-nowrap">
-                  <span class="text-sm text-gray-500">{{ customer.phoneNumber }}</span>
-                </td>
-                <td class="px-6 py-4 whitespace-nowrap">
-                  <span class="text-sm text-gray-500">{{ customer.city }}, {{ customer.state }}</span>
-                </td>
-                <td class="px-6 py-4 whitespace-nowrap">
-                  <span class="text-sm text-gray-500">{{ formatDate(customer.createdAt) }}</span>
-                </td>
-                <td class="px-6 py-4 whitespace-nowrap text-right">
-                  <button
-                    (click)="viewCustomer(customer)"
-                    title="View Details"
-                    class="text-indigo-600 hover:text-indigo-900 p-1.5 rounded-md hover:bg-indigo-50 transition-colors cursor-pointer"
-                  >
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                    </svg>
-                  </button>
-                </td>
-              </tr>
-            }
-          </tbody>
+                <span class="text-sm font-medium text-gray-900">{{ customer.name }}</span>
+              </div>
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="email">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header="email" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider bg-gray-50">Email</th>
+            <td mat-cell *matCellDef="let customer" class="px-6 py-4 whitespace-nowrap">
+              <span class="text-sm text-gray-500">{{ customer.email }}</span>
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="phone">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header="phoneNumber" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider bg-gray-50">Phone</th>
+            <td mat-cell *matCellDef="let customer" class="px-6 py-4 whitespace-nowrap">
+              <span class="text-sm text-gray-500">{{ customer.phoneNumber }}</span>
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="city">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header="city" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider bg-gray-50">City</th>
+            <td mat-cell *matCellDef="let customer" class="px-6 py-4 whitespace-nowrap">
+              <span class="text-sm text-gray-500">{{ customer.city }}, {{ customer.state }}</span>
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="joined">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header="createdAt" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider bg-gray-50">Joined</th>
+            <td mat-cell *matCellDef="let customer" class="px-6 py-4 whitespace-nowrap">
+              <span class="text-sm text-gray-500">{{ formatDate(customer.createdAt) }}</span>
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider bg-gray-50">Actions</th>
+            <td mat-cell *matCellDef="let customer" class="px-6 py-4 whitespace-nowrap text-right">
+              <button
+                (click)="viewCustomer(customer)"
+                title="View Details"
+                class="text-indigo-600 hover:text-indigo-900 p-1.5 rounded-md hover:bg-indigo-50 transition-colors cursor-pointer"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                </svg>
+              </button>
+            </td>
+          </ng-container>
+          <tr mat-header-row *matHeaderRowDef="displayedColumns" class="bg-gray-50"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;" class="hover:bg-gray-50 transition-colors"></tr>
         </table>
       </div>
 
-      @if (totalPages() > 1) {
-        <div class="bg-gray-50 px-4 py-3 flex items-center justify-between border-t border-gray-200 sm:px-6">
-          <div class="hidden sm:flex-1 sm:flex sm:items-center sm:justify-between">
-            <p class="text-sm text-gray-700">
-              Showing <span class="font-medium">{{ currentPage() * pageSize() + 1 }}</span>
-              to <span class="font-medium">{{ (currentPage() + 1) * pageSize() > totalElements() ? totalElements() : (currentPage() + 1) * pageSize() }}</span>
-              of <span class="font-medium">{{ totalElements() }}</span> results
-            </p>
-            <div class="flex gap-1">
-              <button
-                (click)="goToPage(currentPage() - 1)"
-                [disabled]="currentPage() === 0"
-                class="relative inline-flex items-center px-2 py-2 rounded-l-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
-              >
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-                </svg>
-              </button>
-              @for (page of getPages(); track page) {
-                <button
-                  (click)="goToPage(page)"
-                  [class]="page === currentPage()
-                    ? 'relative inline-flex items-center px-4 py-2 border border-indigo-500 bg-indigo-50 text-sm font-medium text-indigo-600 cursor-pointer'
-                    : 'relative inline-flex items-center px-4 py-2 border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50 cursor-pointer'"
-                >
-                  {{ page + 1 }}
-                </button>
-              }
-              <button
-                (click)="goToPage(currentPage() + 1)"
-                [disabled]="currentPage() === totalPages() - 1"
-                class="relative inline-flex items-center px-2 py-2 rounded-r-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
-              >
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-                </svg>
-              </button>
-            </div>
-          </div>
-        </div>
-      }
+      <mat-paginator
+        [length]="totalElements()"
+        [pageIndex]="currentPage()"
+        [pageSize]="pageSize()"
+        [pageSizeOptions]="[5, 10, 20]"
+        (page)="onPageChange($event)"
+        class="bg-gray-50 border-t border-gray-200"
+        showFirstLastButtons
+      >
+      </mat-paginator>
     </div>
   }
 </div>

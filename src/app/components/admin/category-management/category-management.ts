@@ -1,16 +1,20 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { MatTableModule, MatTableDataSource } from '@angular/material/table';
 import { CategoryService } from '../../../services/category.service';
 import { Category, CreateCategoryRequest } from '../../../models/category.model';
 import { ConfirmDialog } from '../../confirm-dialog/confirm-dialog';
 
 @Component({
   selector: 'app-category-management',
-  imports: [FormsModule, ConfirmDialog],
+  imports: [FormsModule, ConfirmDialog, MatTableModule],
   templateUrl: './category-management.html',
 })
 export class CategoryManagement implements OnInit {
   private categoryService = inject(CategoryService);
+
+  dataSource = new MatTableDataSource<Category>([]);
+  displayedColumns = ['name', 'description', 'actions'];
 
   categories = signal<Category[]>([]);
   loading = signal(true);
@@ -45,6 +49,7 @@ export class CategoryManagement implements OnInit {
     this.categoryService.getAll().subscribe({
       next: (data) => {
         this.categories.set(data);
+        this.dataSource.data = data;
         this.loading.set(false);
       },
       error: (err) => {

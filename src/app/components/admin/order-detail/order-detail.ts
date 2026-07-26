@@ -1,13 +1,14 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
+import { MatTableModule, MatTableDataSource } from '@angular/material/table';
 import { OrderService } from '../../../services/order.service';
-import { AdminOrder, AdminOrderStatus } from '../../../models/order.model';
+import { AdminOrder, AdminOrderItem, AdminOrderStatus } from '../../../models/order.model';
 import { ConfirmDialog } from '../../confirm-dialog/confirm-dialog';
 
 @Component({
   selector: 'app-order-detail',
-  imports: [FormsModule, ConfirmDialog],
+  imports: [FormsModule, ConfirmDialog, MatTableModule],
   templateUrl: './order-detail.html',
 })
 export class OrderDetail implements OnInit {
@@ -19,6 +20,9 @@ export class OrderDetail implements OnInit {
   loading = signal(true);
   error = signal('');
   success = signal('');
+
+  dataSource = new MatTableDataSource<AdminOrderItem>([]);
+  displayedColumns = ['product', 'price', 'qty', 'subtotal'];
 
   showStatusConfirm = signal(false);
   pendingNewStatus = signal<AdminOrderStatus>('CONFIRMED');
@@ -39,6 +43,7 @@ export class OrderDetail implements OnInit {
     this.orderService.getAdminOrderById(id).subscribe({
       next: (data) => {
         this.order.set(data);
+        this.dataSource.data = data.items;
         this.loading.set(false);
       },
       error: (err: { error?: { message?: string } }) => {

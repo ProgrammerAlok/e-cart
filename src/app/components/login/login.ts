@@ -15,6 +15,7 @@ export class Login {
   error = signal('');
   loading = signal(false);
   loginType = signal<'customer' | 'admin'>('customer');
+  showPassword = signal(false);
 
   form: FormGroup = this.fb.group({
     email: ['', [Validators.required, Validators.email]],

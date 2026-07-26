@@ -1,18 +1,27 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, inject, OnInit, signal, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
+import { MatTableModule, MatTableDataSource } from '@angular/material/table';
+import { MatSortModule, MatSort, Sort, SortDirection } from '@angular/material/sort';
+import { MatPaginatorModule, MatPaginator, PageEvent } from '@angular/material/paginator';
 import { OrderService } from '../../../services/order.service';
 import { AdminOrder, AdminOrderListResponse, AdminOrderStatus } from '../../../models/order.model';
 import { ConfirmDialog } from '../../confirm-dialog/confirm-dialog';
 
 @Component({
   selector: 'app-order-management',
-  imports: [FormsModule, ConfirmDialog],
+  imports: [FormsModule, ConfirmDialog, MatTableModule, MatSortModule, MatPaginatorModule],
   templateUrl: './order-management.html',
 })
 export class OrderManagement implements OnInit {
   private orderService = inject(OrderService);
   private router = inject(Router);
+
+  @ViewChild(MatSort) sort!: MatSort;
+  @ViewChild(MatPaginator) paginator!: MatPaginator;
+
+  dataSource = new MatTableDataSource<AdminOrder>([]);
+  displayedColumns = ['orderId', 'customer', 'total', 'status', 'orderDate', 'actions'];
 
   orders = signal<AdminOrder[]>([]);
   loading = signal(true);
@@ -24,7 +33,7 @@ export class OrderManagement implements OnInit {
   totalPages = signal(0);
   totalElements = signal(0);
   sortField = signal('orderDate');
-  sortDirection = signal('desc');
+  sortDirection = signal<SortDirection>('desc');
 
   filterStatus = signal<AdminOrderStatus | ''>('');
   searchText = signal('');
@@ -58,6 +67,7 @@ export class OrderManagement implements OnInit {
     this.orderService.getAdminOrders(params as Parameters<typeof this.orderService.getAdminOrders>[0]).subscribe({
       next: (data: AdminOrderListResponse) => {
         this.orders.set(data.content);
+        this.dataSource.data = data.content;
         this.totalPages.set(data.totalPages);
         this.totalElements.set(data.totalElements);
         this.loading.set(false);
@@ -79,21 +89,16 @@ export class OrderManagement implements OnInit {
     this.loadOrders();
   }
 
-  onSort(field: string): void {
-    if (this.sortField() === field) {
-      this.sortDirection.set(this.sortDirection() === 'asc' ? 'desc' : 'asc');
-    } else {
-      this.sortField.set(field);
-      this.sortDirection.set('asc');
-    }
+  onSortChange(sort: Sort): void {
+    this.sortField.set(sort.active || 'orderDate');
+    this.sortDirection.set((sort.direction || 'desc') as SortDirection);
     this.loadOrders();
   }
 
-  goToPage(page: number): void {
-    if (page >= 0 && page < this.totalPages()) {
-      this.currentPage.set(page);
-      this.loadOrders();
-    }
+  onPageChange(event: PageEvent): void {
+    this.currentPage.set(event.pageIndex);
+    this.pageSize.set(event.pageSize);
+    this.loadOrders();
   }
 
   viewOrder(order: AdminOrder): void {
@@ -161,18 +166,6 @@ export class OrderManagement implements OnInit {
       default:
         return [];
     }
-  }
-
-  getPages(): number[] {
-    const total = this.totalPages();
-    const current = this.currentPage();
-    const pages: number[] = [];
-    const start = Math.max(0, current - 2);
-    const end = Math.min(total - 1, current + 2);
-    for (let i = start; i <= end; i++) {
-      pages.push(i);
-    }
-    return pages;
   }
 
   formatDate(date: string): string {

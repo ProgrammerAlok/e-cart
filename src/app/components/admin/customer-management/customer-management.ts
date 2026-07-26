@@ -1,17 +1,26 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, inject, OnInit, signal, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
+import { MatTableModule, MatTableDataSource } from '@angular/material/table';
+import { MatSortModule, MatSort, Sort, SortDirection } from '@angular/material/sort';
+import { MatPaginatorModule, MatPaginator, PageEvent } from '@angular/material/paginator';
 import { CustomerService } from '../../../services/customer.service';
 import { Customer } from '../../../models/customer.model';
 
 @Component({
   selector: 'app-customer-management',
-  imports: [FormsModule],
+  imports: [FormsModule, MatTableModule, MatSortModule, MatPaginatorModule],
   templateUrl: './customer-management.html',
 })
 export class CustomerManagement implements OnInit {
   private customerService = inject(CustomerService);
   private router = inject(Router);
+
+  @ViewChild(MatSort) sort!: MatSort;
+  @ViewChild(MatPaginator) paginator!: MatPaginator;
+
+  dataSource = new MatTableDataSource<Customer>([]);
+  displayedColumns = ['name', 'email', 'phone', 'city', 'joined', 'actions'];
 
   customers = signal<Customer[]>([]);
   loading = signal(true);
@@ -22,7 +31,7 @@ export class CustomerManagement implements OnInit {
   totalPages = signal(0);
   totalElements = signal(0);
   sortField = signal('name');
-  sortDirection = signal('asc');
+  sortDirection = signal<SortDirection>('asc');
   searchText = signal('');
 
   ngOnInit(): void {
@@ -46,6 +55,7 @@ export class CustomerManagement implements OnInit {
     this.customerService.getCustomers(params as Parameters<typeof this.customerService.getCustomers>[0]).subscribe({
       next: (data) => {
         this.customers.set(data.content);
+        this.dataSource.data = data.content;
         this.totalPages.set(data.totalPages);
         this.totalElements.set(data.totalElements);
         this.loading.set(false);
@@ -62,37 +72,20 @@ export class CustomerManagement implements OnInit {
     this.loadCustomers();
   }
 
-  onSort(field: string): void {
-    if (this.sortField() === field) {
-      this.sortDirection.set(this.sortDirection() === 'asc' ? 'desc' : 'asc');
-    } else {
-      this.sortField.set(field);
-      this.sortDirection.set('asc');
-    }
+  onSortChange(sort: Sort): void {
+    this.sortField.set(sort.active || 'name');
+    this.sortDirection.set((sort.direction || 'asc') as SortDirection);
     this.loadCustomers();
   }
 
-  goToPage(page: number): void {
-    if (page >= 0 && page < this.totalPages()) {
-      this.currentPage.set(page);
-      this.loadCustomers();
-    }
+  onPageChange(event: PageEvent): void {
+    this.currentPage.set(event.pageIndex);
+    this.pageSize.set(event.pageSize);
+    this.loadCustomers();
   }
 
   viewCustomer(customer: Customer): void {
     this.router.navigate(['/admin/customers', customer.id]);
-  }
-
-  getPages(): number[] {
-    const total = this.totalPages();
-    const current = this.currentPage();
-    const pages: number[] = [];
-    const start = Math.max(0, current - 2);
-    const end = Math.min(total - 1, current + 2);
-    for (let i = start; i <= end; i++) {
-      pages.push(i);
-    }
-    return pages;
   }
 
   formatDate(date: string): string {

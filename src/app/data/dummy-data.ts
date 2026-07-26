@@ -1,6 +1,7 @@
 import { Product } from '../models/product.model';
 import { User } from '../models/user.model';
 import { Order } from '../models/order.model';
+import { Review } from '../models/feedback.model';
 
 export const DUMMY_PRODUCTS: Product[] = [
   {
@@ -182,5 +183,46 @@ export const DUMMY_ORDERS: Order[] = [
     totalAmount: 289.96,
     status: 'PENDING',
     createdAt: '2026-07-24T16:45:00Z',
+  },
+];
+
+export const DUMMY_REVIEWS: Review[] = [
+  {
+    id: 'rev-001',
+    productName: 'Aero Noise-Canceling Headphones',
+    productImage: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200',
+    customerName: 'Sarah Jenkins',
+    rating: 5,
+    text: 'Absolutely blown away by the sound quality. The noise cancellation is top tier, making my daily commute so much more peaceful. The only minor gripe is the carrying case feels a bit flimsy compared to the premium headphones themselves.',
+    orderNumber: 8892,
+    daysAgo: 2,
+    date: '2026-07-24T10:00:00Z',
+    status: 'unresolved',
+  },
+  {
+    id: 'rev-002',
+    productName: 'ErgoMesh Executive Chair',
+    productImage: 'https://images.unsplash.com/photo-1592078615290-033ee584e267?w=200',
+    customerName: 'Mark T.',
+    rating: 2,
+    text: 'Assembly was a nightmare. The instructions were missing a page, and one of the casters arrived cracked. Once assembled, it\'s comfortable enough, but for this price point, the quality control needs serious work.',
+    orderNumber: 8105,
+    daysAgo: 3,
+    date: '2026-07-23T10:00:00Z',
+    status: 'priority',
+  },
+  {
+    id: 'rev-003',
+    productName: 'Artisan Pour-Over Set',
+    productImage: 'https://images.unsplash.com/photo-1498804103079-a6351b050096?w=200',
+    customerName: 'Elena R.',
+    rating: 4,
+    text: 'Beautiful design, looks great on my counter. Pours evenly. Slightly hard to clean the narrow neck, but worth it.',
+    orderNumber: 7992,
+    daysAgo: 7,
+    date: '2026-07-19T10:00:00Z',
+    status: 'responded',
+    adminResponse: 'Hi Elena, so glad you love the design! We recommend a standard bottle brush for the neck—works perfectly. Thanks for the feedback!',
+    respondedAt: '2026-07-20T14:00:00Z',
   },
 ];

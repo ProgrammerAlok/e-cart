@@ -1,5 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
+import { MatTableModule, MatTableDataSource } from '@angular/material/table';
 import * as XLSX from 'xlsx';
 import { ProductService } from '../../../services/product.service';
 import { CreateProductRequest } from '../../../models/product.model';
@@ -19,7 +20,7 @@ interface ParsedProduct {
 
 @Component({
   selector: 'app-bulk-upload',
-  imports: [ConfirmDialog],
+  imports: [ConfirmDialog, MatTableModule],
   templateUrl: './bulk-upload.html',
 })
 export class BulkUpload {
@@ -33,6 +34,9 @@ export class BulkUpload {
   success = signal('');
   fileName = signal('');
   showImportConfirm = signal(false);
+
+  dataSource = new MatTableDataSource<ParsedProduct>([]);
+  displayedColumns = ['index', 'productName', 'description', 'price', 'quantity', 'categoryId', 'image', 'status', 'errors'];
 
   onFileSelected(event: Event): void {
     const input = event.target as HTMLInputElement;
@@ -93,6 +97,7 @@ export class BulkUpload {
         });
 
         this.parsedProducts.set(products);
+        this.dataSource.data = products;
       } catch {
         this.error.set('Failed to parse the spreadsheet. Please check the file format.');
       }

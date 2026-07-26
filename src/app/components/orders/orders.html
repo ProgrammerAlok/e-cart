@@ -1,51 +1,67 @@
 <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-  <h1 class="text-3xl font-bold text-gray-900 mb-8">My Orders</h1>
+  <h1 class="text-3xl font-headline font-semibold text-on-surface mb-8">My Orders</h1>
 
   @if (loading()) {
     <div class="flex justify-center items-center py-20">
-      <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600"></div>
+      <div class="w-12 h-12 rounded-full neo-inset flex items-center justify-center text-primary">
+        <span class="material-symbols-outlined animate-spin">sync</span>
+      </div>
     </div>
   } @else if (error()) {
-    <div class="bg-red-50 border border-red-300 text-red-700 px-4 py-3 rounded-md">{{ error() }}</div>
+    <div class="bg-error-container text-on-error-container px-4 py-3 neo-inset rounded-xl text-sm font-medium">{{ error() }}</div>
   } @else if (orders().length === 0) {
-    <div class="text-center py-20 bg-white rounded-lg shadow-sm">
-      <p class="text-gray-500 text-lg">No orders yet</p>
+    <div class="text-center py-20 bg-surface neo-raised rounded-2xl">
+      <span class="material-symbols-outlined text-4xl text-on-surface-variant mb-4">receipt_long</span>
+      <p class="text-on-surface-variant text-lg font-medium">No orders yet</p>
     </div>
   } @else {
-    <div class="space-y-4">
+    <div class="space-y-6">
       @for (order of orders(); track order.orderId) {
-        <div class="bg-white rounded-lg shadow-sm p-6">
+        <div class="bg-surface neo-raised rounded-2xl p-6">
           <div class="flex items-center justify-between mb-4">
             <div>
-              <h3 class="text-lg font-semibold text-gray-900">Order #{{ order.orderId.substring(0, 8) }}</h3>
-              <p class="text-sm text-gray-500">{{ formatDate(order.orderDate) }}</p>
+              <h3 class="text-lg font-semibold text-primary">Order #{{ order.orderId.substring(0, 8) }}</h3>
+              <p class="text-sm text-on-surface-variant mt-1 flex items-center gap-1">
+                <span class="material-symbols-outlined text-xs">calendar_today</span>
+                {{ formatDate(order.orderDate) }}
+              </p>
             </div>
             <div class="text-right">
-              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium" [class]="getStatusColor(order.orderStatus)">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 neo-inset rounded-lg text-xs font-semibold bg-surface"
+                [class.text-primary]="order.orderStatus === 'CONFIRMED'"
+                [class.text-tertiary]="order.orderStatus === 'IN_TRANSIT'"
+                [class.text-[#10b981]]="order.orderStatus === 'DELIVERED'"
+                [class.text-error]="order.orderStatus === 'CANCELLED'">
+                <span class="w-1.5 h-1.5 rounded-full"
+                  [class.bg-primary]="order.orderStatus === 'CONFIRMED'"
+                  [class.bg-tertiary]="order.orderStatus === 'IN_TRANSIT'"
+                  [class.bg-[#10b981]]="order.orderStatus === 'DELIVERED'"
+                  [class.bg-error]="order.orderStatus === 'CANCELLED'"></span>
                 {{ order.orderStatus.replace('_', ' ') }}
               </span>
-              <p class="text-xl font-bold text-indigo-600 mt-1">${{ order.totalAmount.toFixed(2) }}</p>
+              <p class="text-xl font-bold text-on-surface mt-2">${{ order.totalAmount.toFixed(2) }}</p>
             </div>
           </div>
 
-          <div class="border-t border-gray-200 pt-3 mb-4">
+          <div class="space-y-2 mb-4">
             @for (item of order.items; track item.productId) {
-              <div class="flex justify-between text-sm py-1">
-                <span class="text-gray-700">{{ item.productName }} &times; {{ item.quantity }}</span>
-                <span class="text-gray-900 font-medium">${{ item.subTotal.toFixed(2) }}</span>
+              <div class="neo-inset rounded-xl p-3 bg-surface flex justify-between items-center">
+                <span class="text-sm text-on-surface font-medium">{{ item.productName }} &times; {{ item.quantity }}</span>
+                <span class="text-sm text-on-surface font-semibold">${{ item.subTotal.toFixed(2) }}</span>
               </div>
             }
           </div>
 
           @if (order.shippingAddress) {
-            <div class="border-t border-gray-200 pt-3 mb-4">
-              <p class="text-xs text-gray-500 uppercase tracking-wider mb-1">Shipping Address</p>
-              <p class="text-sm text-gray-700">{{ order.shippingAddress }}</p>
+            <div class="mb-4">
+              <p class="text-xs text-on-surface-variant uppercase tracking-wider font-semibold mb-1">Shipping Address</p>
+              <p class="text-sm text-on-surface-variant">{{ order.shippingAddress }}</p>
             </div>
           }
 
           @if (order.arrivingDate) {
-            <div class="text-sm text-gray-500 mb-3">
+            <div class="text-sm text-on-surface-variant font-medium mb-3 flex items-center gap-1">
+              <span class="material-symbols-outlined text-xs">schedule</span>
               @if (order.orderStatus === 'DELIVERED') {
                 Delivered on {{ formatDate(order.arrivingDate) }}
               } @else if (order.orderStatus === 'IN_TRANSIT') {
@@ -57,25 +73,20 @@
           }
 
           @if (order.orderStatus === 'CANCELLED') {
-            <div class="bg-red-50 border border-red-200 rounded-md p-3 mb-3">
-              <p class="text-sm text-red-700 font-medium">This order has been cancelled</p>
+            <div class="neo-inset rounded-xl p-3 bg-surface mb-3">
+              <p class="text-sm text-error font-semibold">This order has been cancelled</p>
               @if (order.cancellationReason) {
-                <p class="text-xs text-red-600 mt-1">Reason: {{ order.cancellationReason }}</p>
+                <p class="text-xs text-on-surface-variant mt-1">Reason: {{ order.cancellationReason }}</p>
               }
               @if (order.cancelledDate) {
-                <p class="text-xs text-red-500 mt-1">Cancelled on {{ formatDate(order.cancelledDate) }}</p>
+                <p class="text-xs text-on-surface-variant mt-1">Cancelled on {{ formatDate(order.cancelledDate) }}</p>
               }
             </div>
           }
 
-          <div class="flex justify-end">
-            <button
-              (click)="downloadInvoice(order)"
-              class="inline-flex items-center gap-2 text-sm text-indigo-600 hover:text-indigo-500 font-medium transition-colors cursor-pointer"
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-              </svg>
+          <div class="flex justify-end pt-2">
+            <button (click)="downloadInvoice(order)" class="neo-button px-5 py-2.5 rounded-xl text-xs font-semibold text-primary bg-surface flex items-center gap-2 transition-all cursor-pointer">
+              <span class="material-symbols-outlined text-sm">download</span>
               Download Invoice
             </button>
           </div>

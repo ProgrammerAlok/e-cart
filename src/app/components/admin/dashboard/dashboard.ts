@@ -1,5 +1,7 @@
-import { Component, inject, OnInit, signal, computed } from '@angular/core';
+import { Component, inject, OnInit, signal, ViewChild, AfterViewInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { MatTableModule, MatTableDataSource } from '@angular/material/table';
+import { MatSortModule, MatSort } from '@angular/material/sort';
 import { ProductService } from '../../../services/product.service';
 import { Product, ProductStatus } from '../../../models/product.model';
 import { ProductForm } from '../product-form/product-form';
@@ -7,11 +9,16 @@ import { ConfirmDialog } from '../../confirm-dialog/confirm-dialog';
 
 @Component({
   selector: 'app-admin-dashboard',
-  imports: [FormsModule, ProductForm, ConfirmDialog],
+  imports: [FormsModule, ProductForm, ConfirmDialog, MatTableModule, MatSortModule],
   templateUrl: './dashboard.html',
 })
-export class AdminDashboard implements OnInit {
+export class AdminDashboard implements OnInit, AfterViewInit {
   private productService = inject(ProductService);
+
+  @ViewChild(MatSort) sort!: MatSort;
+
+  dataSource = new MatTableDataSource<Product>([]);
+  displayedColumns = ['product', 'category', 'price', 'stock', 'status', 'created', 'actions'];
 
   allProducts = signal<Product[]>([]);
   loading = signal(true);
@@ -25,40 +32,21 @@ export class AdminDashboard implements OnInit {
 
   searchText = signal('');
   filterStatus = signal<ProductStatus | ''>('');
-  sortField = signal<'productName' | 'categoryName' | 'price' | 'quantityAvailable' | 'createdAt'>('createdAt');
-  sortDirection = signal<'asc' | 'desc'>('desc');
-
-  products = computed(() => {
-    let list = [...this.allProducts()];
-
-    if (this.searchText()) {
-      const term = this.searchText().toLowerCase();
-      list = list.filter(
-        (p) =>
-          p.productName.toLowerCase().includes(term) ||
-          p.categoryName.toLowerCase().includes(term) ||
-          p.description.toLowerCase().includes(term)
-      );
-    }
-
-    if (this.filterStatus()) {
-      list = list.filter((p) => p.productStatus === this.filterStatus());
-    }
-
-    const field = this.sortField();
-    const dir = this.sortDirection();
-    list.sort((a, b) => {
-      const aVal = a[field];
-      const bVal = b[field];
-      const cmp = String(aVal).localeCompare(String(bVal), undefined, { numeric: true });
-      return dir === 'desc' ? -cmp : cmp;
-    });
-
-    return list;
-  });
 
   ngOnInit(): void {
+    this.dataSource.filterPredicate = (data, filter) => {
+      const term = filter.toLowerCase();
+      return (
+        data.productName.toLowerCase().includes(term) ||
+        data.categoryName.toLowerCase().includes(term) ||
+        data.description.toLowerCase().includes(term)
+      );
+    };
     this.loadProducts();
+  }
+
+  ngAfterViewInit(): void {
+    this.dataSource.sort = this.sort;
   }
 
   loadProducts(): void {
@@ -67,6 +55,7 @@ export class AdminDashboard implements OnInit {
     this.productService.getAll().subscribe({
       next: (data) => {
         this.allProducts.set(data);
+        this.dataSource.data = data;
         this.loading.set(false);
       },
       error: (err) => {
@@ -76,13 +65,15 @@ export class AdminDashboard implements OnInit {
     });
   }
 
-  onSort(field: typeof this.sortField extends () => infer R ? R : never): void {
-    if (this.sortField() === field) {
-      this.sortDirection.set(this.sortDirection() === 'asc' ? 'desc' : 'asc');
-    } else {
-      this.sortField.set(field);
-      this.sortDirection.set('asc');
-    }
+  onSearchChange(): void {
+    this.dataSource.filter = this.searchText();
+  }
+
+  onFilterChange(): void {
+    const status = this.filterStatus();
+    const filtered = status ? this.allProducts().filter(p => p.productStatus === status) : [...this.allProducts()];
+    this.dataSource.data = filtered;
+    this.dataSource.filter = this.searchText();
   }
 
   openAddForm(): void {
